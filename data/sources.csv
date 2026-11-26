@@ -1,0 +1,9 @@
+﻿source_id,corpus_language,role,row_count,upstream_license,file,source_url
+saudi_arabic_sms,ar,local_candidate,630,GPL-3.0,external/arabic_sms_spam/candidates.csv,https://www.kaggle.com/datasets/alialzubaidi7/arabic-sms-spam-dataset/data
+uci_sms_spam,en,external_comparison,5574,CC-BY-4.0,external/uci_sms_spam/messages.csv,https://archive.ics.uci.edu/dataset/228/sms+spam+collection
+moz_smishing,pt,external_comparison,2561,CreativeML-OpenRAIL-M,external/moz_smishing/messages.csv,https://huggingface.co/datasets/MOZNLP/MOZ-Smishing/tree/1092f9d9a545b29ae6be030ee9713b615fc2d987
+az_smishing,az,external_comparison,4529,CC-BY-4.0,external/az_smishing/messages.csv,https://huggingface.co/datasets/VusalShahbazovAz/smishing-AZ-SC/tree/4f0e5e7602d4d6a094f0fe10474e29a6ee0d3491
+banking77,en,banking_intent_reference,13083,CC-BY-4.0,external/banking77,https://huggingface.co/datasets/PolyAI/banking77/tree/1846984189f2bc0ac51c6fc3a600fa9e1714e0c6
+synthetic_pilot,ar,synthetic_pilot,12,,pilot_sms_review.csv,
+synthetic_references,ar,synthetic_draft,8,,source_grounded_sms.csv,
+synthetic_750,ar,synthetic_draft,750,,sms_dataset_750_draft.csv,
