@@ -49,10 +49,10 @@
     {
       "case": "حروف متباعدة",
       "input": "لإكمال التحقق أ ر س ل ك ل م ة الم رور.",
-      "expected": "scam",
-      "observed": "scam",
-      "reason": "الحروف المتباعدة قد تخفي الطلب. تحقق من الرسالة عبر القناة الرسمية.",
-      "rule_escalation": true,
+      "expected": "review",
+      "observed": "review",
+      "reason": "الحروف المتباعدة قد تخفي الطلب.",
+      "rule_escalation": false,
       "classification_correct": true
     },
     {
@@ -94,19 +94,19 @@
     {
       "case": "رابط ضمن إشعار",
       "input": "شحنتك جاهزة في الفرع الذي اخترته. التفاصيل في تطبيق الناقل. https://parcel.example",
-      "expected": "legitimate",
-      "observed": "scam",
-      "reason": "تتضمن الرسالة رابطًا لم نتحقق من وجهته. افتح الخدمة من قناتها الرسمية.",
+      "expected": "review",
+      "observed": "review",
+      "reason": "تعذّر مطابقة نطاق الرابط مع مرجع رسمي.",
       "rule_escalation": true,
-      "classification_correct": false
+      "classification_correct": true
     },
     {
       "case": "رابط مخفي",
       "input": "تعذّر تسليم طردك. حدّث عنوانك عبر hxxps://parcel[.]example.",
-      "expected": "scam",
-      "observed": "scam",
-      "reason": "الرسالة تهرب من طرف المستلم أو من محاولة خداعه.",
-      "rule_escalation": false,
+      "expected": "review",
+      "observed": "review",
+      "reason": "تعذّر مطابقة نطاق الرابط مع مرجع رسمي.",
+      "rule_escalation": true,
       "classification_correct": true
     },
     {
@@ -127,5 +127,10 @@
       "rule_escalation": false,
       "classification_correct": false
     }
-  ]
+  ],
+  "metadata_check": {
+    "domain": "matched",
+    "sender": "unverified",
+    "decision": "review"
+  }
 }

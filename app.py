@@ -1,4 +1,5 @@
 """Local Streamlit interface for Saudi SMS triage."""
+import json
 import os
 from pathlib import Path
 from threading import Lock
@@ -14,7 +15,8 @@ from scripts.verify_saudi_sms import cautious_triage
 ROOT = Path(__file__).resolve().parent
 DEFAULT_BASE = ROOT.parent / "qwen3" / "hf-0.6b"
 DEFAULT_ADAPTER = ROOT / "artifacts" / "qwen3-0.6b-lora-augmented"
-LABELS = {"scam": "احتيال محتمل", "legitimate": "تبدو سليمة", "invalid": "غير حاسم"}
+REFERENCES = json.loads((ROOT / "config/saudi_sms_references.json").read_text(encoding="utf-8"))
+LABELS = {"scam": "احتيال محتمل", "legitimate": "تبدو سليمة", "invalid": "غير حاسم", "review": "يحتاج تحقق"}
 
 st.set_page_config(page_title="فرز الرسائل السعودية", page_icon="✉️")
 st.html("""
@@ -40,7 +42,7 @@ def load_model(base, adapter):
     return tokenizer, model, Lock()
 
 
-def classify(text):
+def classify(text, reference, sender):
     base = Path(os.environ.get("SAUDI_SMS_BASE_MODEL", DEFAULT_BASE)).expanduser()
     adapter = Path(os.environ.get("SAUDI_SMS_ADAPTER", DEFAULT_ADAPTER)).expanduser()
     if not base.is_dir() or not adapter.is_dir():
@@ -56,8 +58,8 @@ def classify(text):
     raw = tokenizer.decode(generated[0, ids.shape[1]:], skip_special_tokens=True).strip()
     payload = decode_payload(raw)
     if payload is None:
-        return cautious_triage(text, "invalid", "تعذّر استخراج تصنيف صالح من النموذج.")
-    return cautious_triage(text, payload["label"], payload["reason"])
+        return cautious_triage(text, "invalid", "تعذّر استخراج تصنيف صالح من النموذج.", reference=reference, sender=sender)
+    return cautious_triage(text, payload["label"], payload["reason"], reference=reference, sender=sender)
 
 
 
@@ -70,6 +72,8 @@ with st.form("classify_sms", clear_on_submit=False):
         height=180,
         max_chars=1500,
     )
+    organization = st.selectbox("الجهة المذكورة (اختياري)", ("غير محددة", *REFERENCES))
+    sender = st.text_input("معرّف المرسل كما ظهر على الهاتف (اختياري)", max_chars=40)
     submitted = st.form_submit_button("تحليل الرسالة", type="primary")
 
 if submitted:
@@ -79,17 +83,19 @@ if submitted:
     else:
         with st.spinner("جارٍ تحليل الرسالة…"):
             try:
-                result = classify(message)
+                result = classify(message, REFERENCES.get(organization), sender)
             except (OSError, RuntimeError, ValueError):
                 result = None
         if result is None:
             st.error("تعذّر تشغيل النموذج المحلي. تأكد من إعداد مساري النموذج والمحوّل.")
         else:
             label = result["label"]
-            show_status = {"scam": st.error, "legitimate": st.success, "invalid": st.warning}
+            show_status = {"scam": st.error, "legitimate": st.success, "invalid": st.warning, "review": st.warning}
             show_status[label](LABELS[label])
             st.text(result["reason"])
+            st.caption("قوة الدليل: " + result["evidence_strength"])
             if result["evidence"]:
-                st.caption("المصدر: فحص مؤشرات الاحتيال في نص الرسالة.")
-            else:
-                st.caption("المصدر: تصنيف النموذج بناءً على نص الرسالة.")
+                st.caption("المصدر: فحص مؤشرات الاحتيال في نص الرسالة أو بياناتها.")
+                for item in result["evidence"]:
+                    if item["reason"] != result["reason"]:
+                        st.text(item["reason"])

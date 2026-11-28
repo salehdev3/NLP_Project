@@ -1,6 +1,7 @@
 """Apply local, evidence-based checks to a Saudi SMS classification."""
 import re
 import unicodedata
+from urllib.parse import urlsplit
 
 # Signals describe an action requested in the text. A link, brand name,
 # verification code or urgent phrasing alone is insufficient.
@@ -87,39 +88,67 @@ def verify(text, model_label, model_reason=""):
     return {"label": model_label, "reason": model_reason, "evidence": []}
 
 
-# These indicators trigger the more sensitive policy used by the app.
 REVIEW_SIGNALS = (
     (
         re.compile(r"(?<!\w)(?:[ء-ي]\s+){3,}[ء-ي](?!\w)"),
-        "الحروف المتباعدة قد تخفي الطلب. تحقق من الرسالة عبر القناة الرسمية.",
-    ),
-    (
-        re.compile(r"(?:https?://|hxxps?://|\[url\]|\[\.\]|www\.)", re.I),
-        "تتضمن الرسالة رابطًا لم نتحقق من وجهته. افتح الخدمة من قناتها الرسمية.",
+        "الحروف المتباعدة قد تخفي الطلب.",
     ),
     (
         re.compile(r"(?:يتطلب|يلزم|مشروط|بشرط|يطلب|مطلوب|لزم)[^.؛؟!\n]{0,85}"
                    r"(?:رمز|كلمه المرور|بيانات (?:الدخول|دخول|البطاقه)|الرقم السري)"),
-        "تربط الرسالة تنفيذ الإجراء بطلب حساس. راجع الإجراء عبر القناة الرسمية.",
+        "تربط الرسالة تنفيذ الإجراء بطلب بيانات حساسة.",
     ),
 )
+LINK = re.compile(r"(?:h(?:tt|xx)ps?://|www\.)[^\s<>]+|\[url\]|\[\.\]", re.I)
 SUSPICIOUS_CONTACT = re.compile(r"اتصل|تواصل|راسل")
 PRESSURE = re.compile(r"ايقاف|اغلاق|تعليق|حظر|جائزه|ربحت|فزت")
 
 
-def cautious_triage(text, model_label, model_reason=""):
-    """Flag any recognized suspicious indicator as potential fraud."""
-    decision = verify(text, model_label, model_reason)
-    if decision["label"] == "scam":
-        return decision
+def check_metadata(text, reference=None, sender=""):
+    reference = reference or {}
+    domains = reference.get("domains", ())
+    senders = reference.get("approved_senders", ())
+    findings = []
+    for match in LINK.finditer(text):
+        link = match.group().rstrip(".,،؛!?)]")
+        host = ""
+        if link.lower().startswith(("http://", "https://", "www.")) and "[.]" not in link:
+            try:
+                host = urlsplit(link if "://" in link else f"https://{link}").hostname or ""
+                host = host.rstrip(".").encode("idna").decode("ascii").lower()
+            except ValueError:
+                host = ""
+        if host and any(host == domain or host.endswith("." + domain) for domain in domains):
+            findings.append({"code": "domain_match", "reason": f"النطاق {host} يطابق مرجع الجهة المحددة."})
+        else:
+            kind = "domain_mismatch" if host and domains else "domain_unverified"
+            reason = "النطاق لا يطابق مرجع الجهة المحددة." if kind == "domain_mismatch" else "تعذّر مطابقة نطاق الرابط مع مرجع رسمي."
+            findings.append({"code": kind, "reason": reason})
+    if sender.strip():
+        if not senders:
+            findings.append({"code": "sender_unverified", "reason": "لا توجد قائمة موثقة لمعرّفات مرسل هذه الجهة."})
+        elif sender.strip().casefold() in {item.casefold() for item in senders}:
+            findings.append({"code": "sender_match", "reason": "معرّف المرسل يطابق القائمة المرجعية."})
+        else:
+            findings.append({"code": "sender_mismatch", "reason": "معرّف المرسل لا يطابق القائمة المرجعية."})
+    return findings
 
+
+def cautious_triage(text, model_label, model_reason="", *, reference=None, sender=""):
+    """Check text and optional metadata without making network requests."""
+    decision = verify(text, model_label, model_reason)
+    metadata = check_metadata(text, reference, sender)
+    findings = decision["evidence"] + metadata
+    if decision["evidence"]:
+        return {**decision, "evidence": findings, "evidence_strength": "قوية"}
     normalized = normalize(text)
-    for pattern, reason in REVIEW_SIGNALS:
-        if pattern.search(normalized):
-            return {"label": "scam", "reason": reason,
-                    "evidence": [{"code": "suspicious_indicator", "reason": reason}]}
-    if SUSPICIOUS_CONTACT.search(normalized) and PRESSURE.search(normalized):
-        reason = "الرسالة تربط طلب التواصل بإغلاق خدمة أو الفوز بجائزة. تحقق من الجهة عبر قناتها الرسمية."
-        return {"label": "scam", "reason": reason,
-                "evidence": [{"code": "suspicious_contact", "reason": reason}]}
-    return decision
+    reason = next((reason for pattern, reason in REVIEW_SIGNALS if pattern.search(normalized)), "")
+    if not reason and SUSPICIOUS_CONTACT.search(normalized) and PRESSURE.search(normalized):
+        reason = "الرسالة تربط طلب التواصل بإغلاق خدمة أو الفوز بجائزة."
+    if not reason:
+        reason = next((item["reason"] for item in metadata if item["code"] in {
+            "domain_mismatch", "domain_unverified", "sender_mismatch", "sender_unverified",
+        }), "")
+    if reason:
+        return {"label": "review", "reason": reason, "evidence": findings, "evidence_strength": "محدودة"}
+    return {**decision, "evidence": findings, "evidence_strength": "غير كافية للحسم من القواعد"}

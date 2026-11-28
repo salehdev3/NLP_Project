@@ -1,0 +1,17 @@
+{
+  "evaluation": "exploratory replay without sender or organization metadata",
+  "by_expected": {
+    "legitimate": {
+      "legitimate": 74,
+      "scam": 1,
+      "review": 0,
+      "invalid": 0
+    },
+    "scam": {
+      "legitimate": 30,
+      "scam": 42,
+      "review": 3,
+      "invalid": 0
+    }
+  }
+}

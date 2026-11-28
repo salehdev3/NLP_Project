@@ -1,0 +1,7 @@
+{
+  "SPL": {"domains": ["splonline.com.sa"], "approved_senders": []},
+  "SMSA": {"domains": ["smsaexpress.com"], "approved_senders": []},
+  "Absher": {"domains": ["absher.sa"], "approved_senders": []},
+  "Nafath": {"domains": ["iam.gov.sa"], "approved_senders": []},
+  "Al Rajhi": {"domains": ["alrajhibank.com.sa"], "approved_senders": []}
+}
