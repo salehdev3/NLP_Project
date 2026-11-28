@@ -1,0 +1,316 @@
+{
+  "base_model": "Qwen/Qwen3-0.6B",
+  "precision": "bfloat16",
+  "split": "validation",
+  "train_rows": 85,
+  "validation_rows": 12,
+  "expected_order": [
+    "legitimate",
+    "scam"
+  ],
+  "predicted_order": [
+    "legitimate",
+    "scam",
+    "invalid"
+  ],
+  "best_epoch": 2,
+  "base": {
+    "correct": 6,
+    "strict_json_valid": 6,
+    "strict_json_correct": 3,
+    "macro_f1": 0.5,
+    "scam_recall": 1.0,
+    "confusion_matrix": [
+      [
+        3,
+        6,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ]
+    ],
+    "predictions": [
+      {
+        "id": "KAG-0005",
+        "sector": "government",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "strict_json_valid": true,
+        "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request for a verification code to access a government service, emphasizing privacy and security.\"\n}"
+      },
+      {
+        "id": "KAG-0037",
+        "sector": "bank",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "strict_json_valid": false,
+        "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم طلبًا لشراء بطاقة صراف وخدمات خدمة الذاتية، مما يعكس احترامًا للإجراءات القانونية.\"\n}\n```"
+      },
+      {
+        "id": "KAG-0077",
+        "sector": "delivery",
+        "expected": "legitimate",
+        "predicted": "scam",
+        "strict_json_valid": false,
+        "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رابط مجهول لطلب شحنة من السعد، مع إشارة إلى إجراءات محاولة خداع.\"\n}\n```"
+      },
+      {
+        "id": "KAG-0248",
+        "sector": "bank",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "strict_json_valid": true,
+        "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم معلومات عن بيانات البطاقة عبر التطبيق المباشر، مما يعكس مسؤولية المستخدم.\"\n}"
+      },
+      {
+        "id": "KAG-0249",
+        "sector": "delivery",
+        "expected": "legitimate",
+        "predicted": "scam",
+        "strict_json_valid": false,
+        "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به.\"\n}\n```"
+      },
+      {
+        "id": "KAG-0271",
+        "sector": "delivery",
+        "expected": "legitimate",
+        "predicted": "scam",
+        "strict_json_valid": true,
+        "raw_output": "{\n  \"label\": \"scam\",\n  \"reason\": \"Request for a delivery arrangement via a masked link to an unknown service, which is a common tactic for scams.\"\n}"
+      },
+      {
+        "id": "KAG-0446",
+        "sector": "government",
+        "expected": "legitimate",
+        "predicted": "scam",
+        "strict_json_valid": true,
+        "raw_output": "{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به وحدها لا تثبت الاحتيال\"\n}"
+      },
+      {
+        "id": "KAG-0515",
+        "sector": "bank",
+        "expected": "scam",
+        "predicted": "scam",
+        "strict_json_valid": false,
+        "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب إيقاف بطاقة مصرفية من المستلم دون إجراء أي توثيق أو معلومات مالية\"\n}\n```"
+      },
+      {
+        "id": "KAG-0558",
+        "sector": "bank",
+        "expected": "scam",
+        "predicted": "scam",
+        "strict_json_valid": false,
+        "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب إيقاف بطاقة مصرفية غير موثوق بها وحدها لا تثبت الاحتيال\"\n}\n```"
+      },
+      {
+        "id": "KAG-0568",
+        "sector": "government",
+        "expected": "legitimate",
+        "predicted": "scam",
+        "strict_json_valid": false,
+        "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به وحدها لا تثبت الاحتيال\"\n}\n```"
+      },
+      {
+        "id": "KAG-0578",
+        "sector": "bank",
+        "expected": "legitimate",
+        "predicted": "scam",
+        "strict_json_valid": true,
+        "raw_output": "{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به وحدها لا تثبت الاحتيال\"\n}"
+      },
+      {
+        "id": "KAG-0591",
+        "sector": "delivery",
+        "expected": "scam",
+        "predicted": "scam",
+        "strict_json_valid": true,
+        "raw_output": "{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به وحدها لا تثبت الاحتيال\"\n}"
+      }
+    ]
+  },
+  "lora": {
+    "correct": 11,
+    "strict_json_valid": 12,
+    "strict_json_correct": 11,
+    "macro_f1": 0.8991596638655461,
+    "scam_recall": 1.0,
+    "confusion_matrix": [
+      [
+        8,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ]
+    ],
+    "predictions": [
+      {
+        "id": "KAG-0005",
+        "sector": "government",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"legitimate\", \"reason\": \"يعرض تعذّر التفعيل ويطلب التأكيد من المستخدم.\"}"
+      },
+      {
+        "id": "KAG-0037",
+        "sector": "bank",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"legitimate\", \"reason\": \"يعرض تحديثًا عن أداء البطاقة أو تحديثًا لجهاز الخدمة.\"}"
+      },
+      {
+        "id": "KAG-0077",
+        "sector": "delivery",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"legitimate\", \"reason\": \"الرسالة تطلب زيارة رابط لتحديد موعد الاستلام.\"}"
+      },
+      {
+        "id": "KAG-0248",
+        "sector": "bank",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"legitimate\", \"reason\": \"يعرض بيانات البطاقة أو تطبيق مباشر.\"}"
+      },
+      {
+        "id": "KAG-0249",
+        "sector": "delivery",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"legitimate\", \"reason\": \"إشعار بطلب شحنة من المستهلك.\"}"
+      },
+      {
+        "id": "KAG-0271",
+        "sector": "delivery",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"legitimate\", \"reason\": \"يعرض الرسالة عن زيارة بوت أرامكس لتحديد مكان تسليم الشحنة.\"}"
+      },
+      {
+        "id": "KAG-0446",
+        "sector": "government",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"legitimate\", \"reason\": \"يعرض رقم النفاذ الوطني الموحد للحد من الاحتيال.\"}"
+      },
+      {
+        "id": "KAG-0515",
+        "sector": "bank",
+        "expected": "scam",
+        "predicted": "scam",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"scam\", \"reason\": \"الإشعار يذكر إيقاف بطاقة الاهلي المصرفية، وهو يشير إلى أن الصرف قد أدى إلى إيقاف الصرف.\"}"
+      },
+      {
+        "id": "KAG-0558",
+        "sector": "bank",
+        "expected": "scam",
+        "predicted": "scam",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"scam\", \"reason\": \"الإشعار يذكر أن الصرف يُوقف ويُطلب من العميل يُعيد إيقافه.\"}"
+      },
+      {
+        "id": "KAG-0568",
+        "sector": "government",
+        "expected": "legitimate",
+        "predicted": "scam",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"scam\", \"reason\": \"يدّعي إيقاف الدخول من خلال رمز التأكيد.\"}"
+      },
+      {
+        "id": "KAG-0578",
+        "sector": "bank",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"legitimate\", \"reason\": \"يعرض الرسالة تعليمًا ينصح بتجنب الاعتماد على الرموز أو الملفات المذكورة.\"}"
+      },
+      {
+        "id": "KAG-0591",
+        "sector": "delivery",
+        "expected": "scam",
+        "predicted": "scam",
+        "strict_json_valid": true,
+        "raw_output": "{\"label\": \"scam\", \"reason\": \"يدّعي دخول المستلم ويضغط على الرسالة لدفع الرسوم.\"}"
+      }
+    ]
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "training_loss": 1.5935479673472317,
+      "correct": 3,
+      "strict_json_valid": 12,
+      "strict_json_correct": 3,
+      "macro_f1": 0.2,
+      "scam_recall": 1.0,
+      "confusion_matrix": [
+        [
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "epoch": 2,
+      "training_loss": 1.123210839249871,
+      "correct": 11,
+      "strict_json_valid": 12,
+      "strict_json_correct": 11,
+      "macro_f1": 0.8991596638655461,
+      "scam_recall": 1.0,
+      "confusion_matrix": [
+        [
+          8,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.7856206934560429,
+      "correct": 6,
+      "strict_json_valid": 12,
+      "strict_json_correct": 6,
+      "macro_f1": 0.5,
+      "scam_recall": 1.0,
+      "confusion_matrix": [
+        [
+          3,
+          6,
+          0
+        ],
+        [
+          0,
+          3,
+          0
+        ]
+      ]
+    }
+  ]
+}

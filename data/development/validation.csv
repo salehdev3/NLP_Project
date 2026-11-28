@@ -1,0 +1,13 @@
+﻿id,text,label,sector,template_group
+KAG-0005,الخدمات الإلكترونية لوزارة البلديات والإسكان يُرجى إدخال رمز التفعيل: [CODE] للدخول على الخدمات الإلكترونية للقطاع البلدي والسكني ، نودُّ التأكيد على عدم مشاركة الرمز مع الآخرين للحفاظ على خصوصية بياناتك,legitimate,government,government-access-code
+KAG-0037,كلمة مرور لمرة واحدة رمز:[CODE] لـ :اصدار بطاقة صراف - جهاز الخدمة الذاتية,legitimate,bank,bank-operation-code
+KAG-0077,عزيزي العميل لديك شحنه من السعد لترتيب موعد الاستلام الرجاء زيارة الرابط [URL],legitimate,delivery,delivery-arrange-pickup
+KAG-0248,كلمة مرور لمرة واحدة رمز:[CODE] لـ :عرض بيانات البطاقة - تطبيق المباشر,legitimate,bank,bank-operation-code
+KAG-0249,عزيزي لديك شحنه من Amazon ورقمها [TRACKING_NO] لترتيب موعد الاستلام الرجاء زيارة الرابط [URL],legitimate,delivery,delivery-arrange-pickup
+KAG-0271,Please visit Aramex Bot [URL] to arrange the delivery of your shipment [TRACKING_NO]. Thank you الرجاء زيارة أرامكس بوت عبر الرابط لتحديد مكان تسليم شحنتك رقم [TRACKING_NO] وشكراً.,legitimate,delivery,delivery-arrange-pickup
+KAG-0446,الرقم السري المؤقت للدخول الى النفاذ هو: [CODE] النفاذ الوطني الموحد,legitimate,government,government-access-code
+KAG-0515,عزيزي العميل، تم إيقاف بطاقة الاهلي المصرفية حساب [PHONE_NUMBER],scam,bank,bank-card-suspended
+KAG-0558,عزيزي العميل، تم إيقاف بطاقة المصرفية حساب [PHONE_NUMBER],scam,bank,bank-card-suspended
+KAG-0568,رمز التأكيد [CODE] للدخول على تطبيق أبشر تمرير الرمز يعرضك للاحتيال,legitimate,government,government-access-code
+KAG-0578,ننصح بعدم مشاركة الرمز لحمايتك من الاحتيال الرمز:[CODE] بطاقة:[ACCOUNT_NO] مبلغ:SAR 52.52 لدى:Noon E Commerce Sol. في:[NUMBER]:10,legitimate,bank,bank-operation-code
+KAG-0591,عزيزي المستخدم، فشل تسليم الطرود الخاصة بك. نظرًا لزيادة تكاليف الشحن، يرجى دفع الرسوم وسنقوم بالتسليم مرة أخرى: [URL],scam,delivery,kag-0591

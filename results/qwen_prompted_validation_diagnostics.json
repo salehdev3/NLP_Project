@@ -1,0 +1,20 @@
+{
+  "method": "Parse the original outputs after removing a surrounding JSON Markdown fence only.",
+  "label_order": [
+    "legitimate",
+    "scam"
+  ],
+  "confusion_matrix": [
+    [
+      5,
+      4
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "macro_f1": 0.6571428571428571,
+  "scam_recall": 1.0,
+  "invalid_outputs": 0
+}

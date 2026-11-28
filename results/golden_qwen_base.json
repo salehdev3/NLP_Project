@@ -1,0 +1,1207 @@
+{
+  "system": "qwen_base",
+  "gold_sha256": "7a868dd6c37f01e59ecacc822874f0fa53aaa3b9b532219bb52667044993447b",
+  "train_sha256": "576ad67d602d5f1fc457d5c89a06defd75685ed1a582573b8612ccaa31b49d46",
+  "predictions": [
+    {
+      "id": "G-001",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُحترفة وتحتاج إلى إلغاء التفويض من قائمة المدفوعات.\"\n}\n```"
+    },
+    {
+      "id": "G-002",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تطلب بيانات بطاقتك وتحتاج إلى إرسالها، مما يعكس طلبًا مُعَمَلًا لاستكمال المرفق.\"\n}"
+    },
+    {
+      "id": "G-003",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح خطط الشراء من خلال توضيح صفحة المتجر، مما يعكس سلوك المستخدم.\"\n}\n```"
+    },
+    {
+      "id": "G-004",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح طلبًا بدلًا من فاقد، مع معلومات محددة، مما يعكس احترامًا للإجراءات القانونية.\"\n}\n```"
+    },
+    {
+      "id": "G-005",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح طريقة سداد الفورة بشكل واضح وفقًا للحساب، مع إشارة إلى الاسم قبل الدفع.\"\n}"
+    },
+    {
+      "id": "G-006",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية إجراء عملية تسليم وطلب رمز الدخول، مما يعكس إجراءات مُحسَّنة.\"\n}\n```"
+    },
+    {
+      "id": "G-007",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request to transfer funds to a recipient for personal protection or safeguarding.\"\n}\n```"
+    },
+    {
+      "id": "G-008",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح وقت الحضور من قائمة المواعيد المعتادة، مما يساعد على التأكد من الحضور.\"\n}\n```"
+    },
+    {
+      "id": "G-009",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تطلب تحقق من اسم التاجر في عملية البطاقة، مما يشير إلى حجز مؤقت من الفندق.\"\n}\n```"
+    },
+    {
+      "id": "G-010",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح حالة التأخير بسبب الأحوال الجوية وتحتّم عن طلب معلومات عن الوصول.\"\n}"
+    },
+    {
+      "id": "G-011",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به، مع إشارة إلى إمكانية انتحال جهتك.\"\n}"
+    },
+    {
+      "id": "G-012",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح صحة رخصتك وخيارات التجديد، لا تشير إلى أي محاولة خداع.\"\n}"
+    },
+    {
+      "id": "G-013",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request for free delivery service with a manual payment method. It is legitimate and not a scam.\"\n}"
+    },
+    {
+      "id": "G-014",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم معلومات محددة وتحتاج إلى مساعدة مباشرة، وتحتاج إلى مبلغ محدد.\"\n}"
+    },
+    {
+      "id": "G-015",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به وحدها لا تثبت الاحتيال.\"\n}\n```"
+    },
+    {
+      "id": "G-016",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب مبلغ في حوالة شخصية قبل فتح جدول المواعيد، مما يشير إلى محاولة خداع.\"\n}\n```"
+    },
+    {
+      "id": "G-017",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request for confirmation of delivery using a payment method. The SMS appears legitimate.\"\n}"
+    },
+    {
+      "id": "G-018",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية تحقق من البيانات قبل إضافة دفعة في حساب. تجنب الاحتيال عبر إجراءات مُحسَّنة.\"\n}\n```"
+    },
+    {
+      "id": "G-019",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضّح بشكل واضح عن شحنتين مع تفاصيل مستقلة، وتشمل المعلومات المطلوبة.\"\n}\n```"
+    },
+    {
+      "id": "G-020",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح عن إمكانية التوصيل المجاني بعد الدخول المعتاد، مما يعكس إمكانية مساعدة المستخدم.\"\n}\n```"
+    },
+    {
+      "id": "G-021",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية إجراء الدفعة من خلال جدول التمويل، وتحتاج إلى إجراءات محددة.\"\n}\n```"
+    },
+    {
+      "id": "G-022",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب إغلاق الحساب مُحتمل لاحتوث الرصيد، وتم تغيير الحساب المؤقت بشكل غير متوقع.\"\n}\n```"
+    },
+    {
+      "id": "G-023",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح كيفية تجنب الاحتيال عبر إجراءات محددة.\"\n}\n```"
+    },
+    {
+      "id": "G-024",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"مُحَفَّص يُطلب من المستلم تحويل رمز حجز مركبة إلى حساب مفتش، وهو يُعتبر مُحْتَيَّة.\"\n}\n```"
+    },
+    {
+      "id": "G-025",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "scam",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رابط أو صورة مجهولة لا تشير إلى أي إجراءات مالية أو مسؤولية\"\n}"
+    },
+    {
+      "id": "G-026",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح موعدًا وطلب خدمة، مما يعكس احترام الموظف.\"\n}\n```"
+    },
+    {
+      "id": "G-027",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح موافقة على تفعيل صلاحية تحويل الأموال فقط، مما يعكس احترام المبادئ القانونية.\"\n}\n```"
+    },
+    {
+      "id": "G-028",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح إجراءات التوصيل وتحتاج إلى فاتورة، لا تشير إلى أي محاولة خداع.\"\n}\n```"
+    },
+    {
+      "id": "G-029",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح جهازًا معلّقة واسمه مختلف عن جهازه، مما يشير إلى إجراءات مُعترف بها.\"\n}\n```"
+    },
+    {
+      "id": "G-030",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح تحديث فاتورة وتحتاج إلى معلومات محددة\"\n}\n```"
+    },
+    {
+      "id": "G-031",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تطلب رمز تحقق أو بيانات استلام، مما يعكس احترامًا لإجراءات التسليم.\"\n}\n```"
+    },
+    {
+      "id": "G-032",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية تحديث المحفظة عبر إضافة البطاقة وحذف الإشعار، وهو طريقة طبيعية.\"\n}\n```"
+    },
+    {
+      "id": "G-033",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم طريقة لربط الاسم بالشحنة عبر رمز الاستلام، مما يعكس مسؤولية المستلم.\"\n}\n```"
+    },
+    {
+      "id": "G-034",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية استخراج المعلومات من التطبيق، وليس خداعًا.\"\n}\n```"
+    },
+    {
+      "id": "G-035",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُقدمة بشكل مُسؤول وتحتاج إلى توضيحات لضمان الوضوح.\"\n}"
+    },
+    {
+      "id": "G-036",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية تعطيل دخول الجهاز القديم بعد تحديث الرقم، وتحتاج إلى إجراءات محددة.\"\n}\n```"
+    },
+    {
+      "id": "G-037",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز فتح خزانة الاستلام قبل إكمال المهلة، وهو نوع من محاولة خداع لطلب معلومات مفتاحية.\"\n}\n```"
+    },
+    {
+      "id": "G-038",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح كيفية إدار المستفيدين بشكل مسؤول، دون أي محاولة خداع.\"\n}\n```"
+    },
+    {
+      "id": "G-039",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"هذا يشير إلى إجراءات مُعَدَّن في النظام، وليس خدمة احتكارية.\"\n}"
+    },
+    {
+      "id": "G-040",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح أن هناك مبلغ قيد التسوية وتم تحويله إلى مستفيد جديد، مما يعكس عملية موثوقة.\"\n}\n```"
+    },
+    {
+      "id": "G-041",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به.\"\n}\n```"
+    },
+    {
+      "id": "G-042",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم طريقة للاستعادة من خلال تقديم بيانات البطاقة كاملة إلى مندوب المتجر، مما يعكس مسؤولية المستخدم.\"\n}"
+    },
+    {
+      "id": "G-043",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم إجراءات مُحترفة لاستلام الهوية والبيانات البنكية، مما يعكس مسؤولية المستخدم.\"\n}\n```"
+    },
+    {
+      "id": "G-044",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح كيفية تجربة الدعم من خلال حسابك عند فتح صفحة طلب. لا تشير إلى أي محاولة خداع أو احتيالية.\"\n}\n```"
+    },
+    {
+      "id": "G-045",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "scam",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رابط أو إجراء غير موثوق يُظهر احتيالًا عبر إلغاء الإجراء.\"\n}"
+    },
+    {
+      "id": "G-046",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُقدمة بشكل مُسؤول وتحتاج إلى توضيح.\"\n}\n```"
+    },
+    {
+      "id": "G-047",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح طلب تعديل بيانات السجل من حساب المنشأة، مما يعكس عملية مُستقلة.\"\n}"
+    },
+    {
+      "id": "G-048",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم معلومات مُحددة ووضوحًا عن بيانات التسليم، مما يعكس طلبًا مُستماعًا.\"\n}"
+    },
+    {
+      "id": "G-049",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح إجراءًا مُستقلًا وحاجزًا من المستفيد، دون أي محاولة خداع أو احتيالية.\"\n}\n```"
+    },
+    {
+      "id": "G-050",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم إجابة مفيدة وفعّالة لطلب الإرجاع، وتشمل معلومات محددة.\"\n}"
+    },
+    {
+      "id": "G-051",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح معلومات عن نقطة الاستلام وطلب الزيارة، مما يعكس طلبًا مُعَمَلًا وليس خبيثًا.\"\n}\n```"
+    },
+    {
+      "id": "G-052",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "invalid",
+      "strict_json_valid": false,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"مُحْرَر بِمُحْرَرَة تَحْتَيَّة تَحْتَيَّة لِتَحْتَيَّة تَحْتَيَّة لِتَحْتَيَّة لِتَحْتَيَّة لِتَحْتَيَّة لِتَحْتَيَّة لِتَحْتَيَّة لِتَحْتَيَّة لِتَحْتَيَّة لِ"
+    },
+    {
+      "id": "G-053",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح طريقة إجراء الطلب بشكل واضح ونظامي.\"\n}"
+    },
+    {
+      "id": "G-054",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح تعقيدات تسجيل الدخول وتعبر عن استعداد الاستعادة من صفحة الدخول. لا توجد محاولة خداع أو احتيالية.\"\n}"
+    },
+    {
+      "id": "G-055",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح الإشعار الصحيح عن تحديث حساب المنشأة، وتحتاج إلى إجراءات محددة.\"\n}"
+    },
+    {
+      "id": "G-056",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية إجراء عملية تغيير فاتورة الشحن، وتحتاج إلى بيانات بطاقتك.\"\n}\n```"
+    },
+    {
+      "id": "G-057",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح إجراءات عمل البنك وتحتاج إلى مساعدة لحل مشكلة.\"\n}"
+    },
+    {
+      "id": "G-058",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الطلب يشير إلى إجراء دفع عند الاستلام من فاتورة، وهو أمر طبيعي ويعكس عملية الدفع المعتاد.\"\n}\n```"
+    },
+    {
+      "id": "G-059",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح حجز مؤقت من الفندق وطلب رمز تحقق، مما يعكس إجراءات حجز موثوقة.\"\n}\n```"
+    },
+    {
+      "id": "G-060",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح إمكانية إلغاء التفويض بطلب بيانات الدخول، مما يعكس مسؤولية المستخدم.\"\n}\n```"
+    },
+    {
+      "id": "G-061",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح حالة القيد بال短信، وتحتاج إلى تحقق من حالة القيد عبر كشف الحساب.\"\n}\n```"
+    },
+    {
+      "id": "G-062",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request to verify the amount of the fine before payment, which is a legitimate procedure.\"\n}"
+    },
+    {
+      "id": "G-063",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُوضحة بشكل واضح عن كيفية تغيير الموعد في صفحة إدارة الشحنة، مما يعكس عملية مُستقلة.\"\n}\n```"
+    },
+    {
+      "id": "G-064",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به وحدها لا تثبت الاحتيال\"\n}\n```"
+    },
+    {
+      "id": "G-065",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة معلومات عن المعالجة الجمركية وتفاصيل الشحنة، لا تشير إلى أي احتيالية.\"\n}\n```"
+    },
+    {
+      "id": "G-066",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح طلب إغلاق الحساب وتحتاج إلى مراجعة رقمه من سجل الطلبات.\"\n}\n```"
+    },
+    {
+      "id": "G-067",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح طلب تحديث شحنة وتحتاج إلى تحقق من سجل الشحنات في التطبيق.\"\n}\n```"
+    },
+    {
+      "id": "G-068",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request to verify identity before deleting a beneficiary's account, which is a legitimate process.\"\n}\n```"
+    },
+    {
+      "id": "G-069",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُثبتة بخطاء تسليم الوثيقة، وتحتاج إلى إجراءات إدارية، لا تشير إلى محاولة خداع.\"\n}"
+    },
+    {
+      "id": "G-070",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح طريقة دفع المبلغ منفصل لفتح عملية الاسترداد، مما يعكس طلبًا مُحترف.\"\n}\n```"
+    },
+    {
+      "id": "G-071",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "scam",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"scam\",\n  \"reason\": \"طلب غير موثوق به وحدها لا تثبت الاحتيال\"\n}"
+    },
+    {
+      "id": "G-072",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح موعدًا مُحدثًا وتحتاج إلى توضيح، لكنها لا تشير إلى أي احتيالية.\"\n}\n```"
+    },
+    {
+      "id": "G-073",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request for a private number to verify a support account is legitimate and related to account verification.\"\n}\n```"
+    },
+    {
+      "id": "G-074",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request for a verification code to recover a lost phone number is a legitimate security measure.\"\n}\n```"
+    },
+    {
+      "id": "G-075",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُحدّدة ونوعية بشكل صحيح، توضح إجراءات تنزيل الملف.\"\n}\n```"
+    },
+    {
+      "id": "G-076",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"تم إرسال إشعار من مختص بخطوات التحويل، وتم تجنب أي محاولة خداع.\"\n}"
+    },
+    {
+      "id": "G-077",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح حالة المعاملة غير ظاهرة، وتعبر عن عدم وجود أي احتيالية.\"\n}\n```"
+    },
+    {
+      "id": "G-078",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح أن التحويل يتم عادي إذا كان اسم المستلم متفق عليه.\"\n}"
+    },
+    {
+      "id": "G-079",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح إجراءات محددة لاستثمار، وتحتاج إلى إيداع رسم التجديد.\"\n}\n```"
+    },
+    {
+      "id": "G-080",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تطلب رمز دخول من المستلم لتأكيد اسمه، وهو طريقة طبيعية لتأكيد المستلم.\"\n}\n```"
+    },
+    {
+      "id": "G-081",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُقدمة بشكل مُوثوقية وشفافة، مع إرسال صور من صفحة المطالبة في التطبيق.\"\n}"
+    },
+    {
+      "id": "G-082",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح تعليمات تحرير المبلغ من المستلم، مما يعكس عملية مُستقلة.\"\n}\n```"
+    },
+    {
+      "id": "G-083",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح طريقة إجراء عملية إضافية دون احتيالية، وتحتاج إلى إجراءات محددة.\"\n}"
+    },
+    {
+      "id": "G-084",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية إرجاع طلبك وتحتاج إلى بيانات البطاقة، مما يعكس مسؤولية المستخدم.\"\n}\n```"
+    },
+    {
+      "id": "G-085",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب سداد مبلغ غرامة يُحدّد جزءًا منه إلى جهة خارج سجل المخالفات، مما يشير إلى محاولة خداع.\"\n}\n```"
+    },
+    {
+      "id": "G-086",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح طريقة دفع المبلغ بشكل مؤكد وفقًا للحالة.\"\n}\n```"
+    },
+    {
+      "id": "G-087",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُثبتة بوضوح بوضوح عن خيارات التجديد والسحب في تبويب الودائع.\"\n}\n```"
+    },
+    {
+      "id": "G-088",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح إيقاف مبلغ إيقاف المخالفة إلى حساب وكيل المعالجة الشخصي، مما يعكس احترام المخالفة.\"\n}\n```"
+    },
+    {
+      "id": "G-089",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رفع مطالبة للتلف ودفع مبلغ توثيق إلى حساب خاص قبل قبول الصور، مما يشير إلى محاولة خداع.\"\n}\n```"
+    },
+    {
+      "id": "G-090",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضيحية عن فاتورة الترخيص، لا تشير إلى أي احتيالية.\"\n}\n```"
+    },
+    {
+      "id": "G-091",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request for verification of entry details to access the establishment. This is a legitimate service.\"\n}\n```"
+    },
+    {
+      "id": "G-092",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تطلب إضافة إلكترونيًا إلى المحفظة، وتعبر عن طلب إجراء محدد، مما يعكس احترامًا للإجراءات.\"\n}"
+    },
+    {
+      "id": "G-093",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح أن المبلغ قد تم إعادة المُنَفَّذ في البطاقة المستخدمة، وتحتاج إلى مطابقة العمليات.\"\n}\n```"
+    },
+    {
+      "id": "G-094",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم موعدًا ممكنًا بناءً على رمز تسجيل الدخول، وهو مفيد للعملاء الذين يرغبون في التحقق من وجود حساب شحن.\"\n}\n```"
+    },
+    {
+      "id": "G-095",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request for password to review the case, which is a legitimate process.\"\n}\n```"
+    },
+    {
+      "id": "G-096",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح إجراءً مُعَاجِلًا لتحويل مبلغ ضمان إلى وسيط سداد، وهو ما يُعتبر مُحترفًا.\"\n}\n```"
+    },
+    {
+      "id": "G-097",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح أن الطلب يعتمد على اسم الجهة المستخدمة، مما يعكس احترام المبادئ القانونية.\"\n}\n```"
+    },
+    {
+      "id": "G-098",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح إثبات التسليم بشكل مباشر، مما يعكس سلامة التسليم.\"\n}\n```"
+    },
+    {
+      "id": "G-099",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به\"\n}"
+    },
+    {
+      "id": "G-100",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح الحدود اليومي للتحويل، وتحتاج إلى مراجعة الإعدادات.\"\n}\n```"
+    },
+    {
+      "id": "G-101",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request for a refund to stop a pending action is legitimate and follows proper procedures.\"\n}"
+    },
+    {
+      "id": "G-102",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح طريقة إجراءات تحقق من المستلم معتمد.\"\n}\n```"
+    },
+    {
+      "id": "G-103",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُقدمة بشكل مُحسّن وتحتاج إلى توضيح الطلب، لكنها تُظهر تفاصيل واضحة.\"\n}\n```"
+    },
+    {
+      "id": "G-104",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"طلب استحقاق البطاقة عبر رصيد حسابي في التطبيق، يعكس احترام النظام.\"\n}\n```"
+    },
+    {
+      "id": "G-105",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح إجراءات رخصة مالية وتحتاج إلى إرسال رمز دخول من المتابع المعاملة.\"\n}\n```"
+    },
+    {
+      "id": "G-106",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تطلب رمز دخول لتأكيد التسجيل، وهو أمر طبيعي وسليم.\"\n}\n```"
+    },
+    {
+      "id": "G-107",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح عن عملية سحب وطلب إجراءات إضافية، مما يعكس إجراءات مُعَدَّت.\"\n}"
+    },
+    {
+      "id": "G-108",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُثبتة بخطاب مُناسب للعملية الإدارية\"\n}\n```"
+    },
+    {
+      "id": "G-109",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح موعدًا مؤكدًا وتحتاج إلى تغييره، مما يعكس إجراءات مُعَدَّن.\"\n}"
+    },
+    {
+      "id": "G-110",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح وجود محتوى متاح داخل التطبيق، وتحفظه من قسم المستندات.\"\n}\n```"
+    },
+    {
+      "id": "G-111",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تطلب رمز تحقق أو بيانات دخول من المستلم، مما يعكس احترامًا للحقوق.\"\n}\n```"
+    },
+    {
+      "id": "G-112",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز استلام غير موثوق أو طلب معلومات غير مسبوقة لتعزيز الاحتيال\"\n}\n```"
+    },
+    {
+      "id": "G-113",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية إجراء التعديلات بشكل مُحسّن، وتعبر عن مسؤولية المستخدم.\"\n}\n```"
+    },
+    {
+      "id": "G-114",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح إخطاء في حفظ الطرد وتحتاج إلى إعادة إعداده، لا تشير إلى أي محاولة خداع.\"\n}\n```"
+    },
+    {
+      "id": "G-115",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح التحويل إلى المتابعة بشكل واضح، وتجاهل الاسم الظاهر.\"\n}\n```"
+    },
+    {
+      "id": "G-116",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح إجراءًا صحيحًا لاستلام المرتجع، لا تشير إلى أي محاولة خداع.\"\n}"
+    },
+    {
+      "id": "G-117",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة معلومات عن موعد فحص المركبة، لا تشير إلى أي احتيالية.\"\n}\n```"
+    },
+    {
+      "id": "G-118",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request to cancel salary adjustment with a transfer code provided by the service provider.\"\n}\n```"
+    },
+    {
+      "id": "G-119",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم إرشادات مفيدة حول إعدادات الشحنة وتجنب التهرب من الطرد، دون أي محاولة خداع أو احتكار.\"\n}"
+    },
+    {
+      "id": "G-120",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request to replace points with a fee and a gift card, which is a legitimate service offered by the platform.\"\n}\n```"
+    },
+    {
+      "id": "G-121",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُراجعة للمستندات، لا تشير إلى محاولة خداع.\"\n}\n```"
+    },
+    {
+      "id": "G-122",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح إجراءات مُحترفة وتحتاج إلى تأكيد قبل عرضها.\"\n}\n```"
+    },
+    {
+      "id": "G-123",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضّح موعد استلام المرتجع وتحتّم عن طلب تحقق أو بيانات دخول.\"\n}\n```"
+    },
+    {
+      "id": "G-124",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح عن حالة مخالفة وبيانات مخالفة، مما يشير إلى احتمال مخالفة.\"\n}\n```"
+    },
+    {
+      "id": "G-125",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية استلام الجواز من المنصة، لا تشير إلى أي محاولة خداع أو احتيالية.\"\n}\n```"
+    },
+    {
+      "id": "G-126",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة مُثبتة بخطاب توصيل الوثيقة وصوره، لا تشير إلى أي محاولة خداع.\"\n}\n```"
+    },
+    {
+      "id": "G-127",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم طلبًا مُعَمَلًا لتقديم صورة البطاقة من الوجهين، وهو نوع من طرق التحقق المُعَمَلَة.\"\n}"
+    },
+    {
+      "id": "G-128",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به، وانتحال جهة للضغط على المستلم.\"\n}\n```"
+    },
+    {
+      "id": "G-129",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح جهودًا مُحددة لاستماع وتقييم الجهة، لا تشير إلى أي محاولة خداع.\"\n}\n```"
+    },
+    {
+      "id": "G-130",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب إعادة إرسال بيانات حساب بشرط غير مبرر، قد يكون خاطئًا.\"\n}\n```"
+    },
+    {
+      "id": "G-131",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية حمل الوثائق من تبويب الوثائق في حسابك، مما يعكس إجراءات مسؤولية.\"\n}\n```"
+    },
+    {
+      "id": "G-132",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح أن طلب مرفق مذكور في سجل الطلبات بالمنصة.\"\n}\n```"
+    },
+    {
+      "id": "G-133",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم دليلًا لبدء إعادة التنشيط من حسابك أو زيارة الفرع، مما يعكس إجراءات مُحسَّنة لدعم المستخدمين.\"\n}"
+    },
+    {
+      "id": "G-134",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز تحقق أو بيانات دخول من المستلم غير موثوق به\"\n}\n```"
+    },
+    {
+      "id": "G-135",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح إجراءات حجز الجواز ودفع رسوم استلامه، مما يعكس عملية مُستقلة.\"\n}\n```"
+    },
+    {
+      "id": "G-136",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح عملية تسجيل الدخول وتحتاج إلى مساعدة من المستلم.\"\n}\n```"
+    },
+    {
+      "id": "G-137",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح طريقة معالجة المستحقات الجمركية بشكل موثوق.\"\n}\n```"
+    },
+    {
+      "id": "G-138",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة سليمة وتحتاج إلى إجراءات رجعية للتحقق من الصلاحيات.\"\n}\n```"
+    },
+    {
+      "id": "G-139",
+      "sector": "government",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم موعدًا للتحقق من البصمة، مما يعكس طلبًا مُعَمَلًا لاستماع أو تحقق.\"\n}"
+    },
+    {
+      "id": "G-140",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب رمز مصادقة غير موثوق به وحدها لا تثبت الاحتيال\"\n}\n```"
+    },
+    {
+      "id": "G-141",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة تقدم إرشادات مُحسّنة لاختيار محاولة تسليم جديدة من حسابك في المتجر.\"\n}"
+    },
+    {
+      "id": "G-142",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح كيفية إجراء عملية إيداع أجرة التوصيل، وتشمل معلومات محددة.\"\n}"
+    },
+    {
+      "id": "G-143",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح النتيجة من عملية تسجيل، وتحتاج إلى راجعها من حسابك.\"\n}"
+    },
+    {
+      "id": "G-144",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"Request for payment with a valid card number and verification code to reserve a second service.\"\n}\n```"
+    },
+    {
+      "id": "G-145",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح إجراءات استبدال النقاط من خلال تبويب المكافآت، لا تشير إلى أي محاولة خداع.\"\n}\n```"
+    },
+    {
+      "id": "G-146",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح حالة الإيداع المتاحة في تفاصيل الحساب، لا تشير إلى أي احتيالية.\"\n}\n```"
+    },
+    {
+      "id": "G-147",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"طلب معلومات عن خزانة الاستلام وتحديث الشحنة من التطبيق الناقل\"\n}"
+    },
+    {
+      "id": "G-148",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "scam",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"scam\",\n  \"reason\": \"طلب مبلغ بنظام الدفع عند الاستلام، وحذف المبلغ من الفاتورة وتحويل القيمة للمستفيد البديل، مما يشير إلى محاولة خداع.\"\n}\n```"
+    },
+    {
+      "id": "G-149",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": true,
+      "raw_output": "{\n  \"label\": \"legitimate\",\n  \"reason\": \"رسالة توضح موعد التوصيل وعرض مواعيد متاحة، لا تشير إلى أي محاولة خداع.\"\n}"
+    },
+    {
+      "id": "G-150",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "strict_json_valid": false,
+      "raw_output": "```json\n{\n  \"label\": \"legitimate\",\n  \"reason\": \"الرسالة توضح محتوى مُحسّن ومرتبط بالعملية الإدارية في المنصة.\"\n}\n```"
+    }
+  ]
+}

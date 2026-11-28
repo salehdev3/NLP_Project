@@ -1,0 +1,338 @@
+{
+  "gold_sha256": "7a868dd6c37f01e59ecacc822874f0fa53aaa3b9b532219bb52667044993447b",
+  "train_sha256": "576ad67d602d5f1fc457d5c89a06defd75685ed1a582573b8612ccaa31b49d46",
+  "expected_order": [
+    "legitimate",
+    "scam"
+  ],
+  "predicted_order": [
+    "legitimate",
+    "scam",
+    "invalid"
+  ],
+  "systems": {
+    "tfidf": {
+      "rows": 150,
+      "correct": 110,
+      "macro_f1": 0.7294372294372294,
+      "scam_recall": 0.6133333333333333,
+      "false_alarms": 11,
+      "scams_predicted_legitimate": 29,
+      "invalid_legitimate": 0,
+      "invalid_scam": 0,
+      "confusion_matrix": [
+        [
+          64,
+          11,
+          0
+        ],
+        [
+          29,
+          46,
+          0
+        ]
+      ],
+      "by_sector": {
+        "bank": {
+          "rows": 50,
+          "correct": 37,
+          "macro_f1": 0.7312939231087227,
+          "scam_recall": 0.56,
+          "false_alarms": 2,
+          "scams_predicted_legitimate": 11,
+          "invalid_legitimate": 0,
+          "invalid_scam": 0,
+          "confusion_matrix": [
+            [
+              23,
+              2,
+              0
+            ],
+            [
+              11,
+              14,
+              0
+            ]
+          ]
+        },
+        "delivery": {
+          "rows": 50,
+          "correct": 37,
+          "macro_f1": 0.7373737373737375,
+          "scam_recall": 0.64,
+          "false_alarms": 4,
+          "scams_predicted_legitimate": 9,
+          "invalid_legitimate": 0,
+          "invalid_scam": 0,
+          "confusion_matrix": [
+            [
+              21,
+              4,
+              0
+            ],
+            [
+              9,
+              16,
+              0
+            ]
+          ]
+        },
+        "government": {
+          "rows": 50,
+          "correct": 36,
+          "macro_f1": 0.7181964573268921,
+          "scam_recall": 0.64,
+          "false_alarms": 5,
+          "scams_predicted_legitimate": 9,
+          "invalid_legitimate": 0,
+          "invalid_scam": 0,
+          "confusion_matrix": [
+            [
+              20,
+              5,
+              0
+            ],
+            [
+              9,
+              16,
+              0
+            ]
+          ]
+        }
+      },
+      "pairs_both_correct": 36
+    },
+    "qwen_base": {
+      "rows": 150,
+      "correct": 88,
+      "macro_f1": 0.5214322781525688,
+      "scam_recall": 0.21333333333333335,
+      "false_alarms": 3,
+      "scams_predicted_legitimate": 58,
+      "invalid_legitimate": 0,
+      "invalid_scam": 1,
+      "confusion_matrix": [
+        [
+          72,
+          3,
+          0
+        ],
+        [
+          58,
+          16,
+          1
+        ]
+      ],
+      "by_sector": {
+        "bank": {
+          "rows": 50,
+          "correct": 30,
+          "macro_f1": 0.5289855072463768,
+          "scam_recall": 0.2,
+          "false_alarms": 0,
+          "scams_predicted_legitimate": 19,
+          "invalid_legitimate": 0,
+          "invalid_scam": 1,
+          "confusion_matrix": [
+            [
+              25,
+              0,
+              0
+            ],
+            [
+              19,
+              5,
+              1
+            ]
+          ]
+        },
+        "delivery": {
+          "rows": 50,
+          "correct": 32,
+          "macro_f1": 0.609375,
+          "scam_recall": 0.36,
+          "false_alarms": 2,
+          "scams_predicted_legitimate": 16,
+          "invalid_legitimate": 0,
+          "invalid_scam": 0,
+          "confusion_matrix": [
+            [
+              23,
+              2,
+              0
+            ],
+            [
+              16,
+              9,
+              0
+            ]
+          ]
+        },
+        "government": {
+          "rows": 50,
+          "correct": 26,
+          "macro_f1": 0.40476190476190477,
+          "scam_recall": 0.08,
+          "false_alarms": 1,
+          "scams_predicted_legitimate": 23,
+          "invalid_legitimate": 0,
+          "invalid_scam": 0,
+          "confusion_matrix": [
+            [
+              24,
+              1,
+              0
+            ],
+            [
+              23,
+              2,
+              0
+            ]
+          ]
+        }
+      },
+      "strict_json_valid": 42,
+      "strict_json_metrics": {
+        "rows": 150,
+        "correct": 27,
+        "macro_f1": 0.24821428571428572,
+        "scam_recall": 0.02666666666666667,
+        "false_alarms": 3,
+        "scams_predicted_legitimate": 12,
+        "invalid_legitimate": 47,
+        "invalid_scam": 61,
+        "confusion_matrix": [
+          [
+            25,
+            3,
+            47
+          ],
+          [
+            12,
+            2,
+            61
+          ]
+        ]
+      },
+      "pairs_both_correct": 14
+    },
+    "qwen_lora": {
+      "rows": 150,
+      "correct": 91,
+      "macro_f1": 0.5402836216300452,
+      "scam_recall": 0.22666666666666666,
+      "false_alarms": 1,
+      "scams_predicted_legitimate": 58,
+      "invalid_legitimate": 0,
+      "invalid_scam": 0,
+      "confusion_matrix": [
+        [
+          74,
+          1,
+          0
+        ],
+        [
+          58,
+          17,
+          0
+        ]
+      ],
+      "by_sector": {
+        "bank": {
+          "rows": 50,
+          "correct": 30,
+          "macro_f1": 0.5238095238095238,
+          "scam_recall": 0.2,
+          "false_alarms": 0,
+          "scams_predicted_legitimate": 20,
+          "invalid_legitimate": 0,
+          "invalid_scam": 0,
+          "confusion_matrix": [
+            [
+              25,
+              0,
+              0
+            ],
+            [
+              20,
+              5,
+              0
+            ]
+          ]
+        },
+        "delivery": {
+          "rows": 50,
+          "correct": 34,
+          "macro_f1": 0.64349376114082,
+          "scam_recall": 0.36,
+          "false_alarms": 0,
+          "scams_predicted_legitimate": 16,
+          "invalid_legitimate": 0,
+          "invalid_scam": 0,
+          "confusion_matrix": [
+            [
+              25,
+              0,
+              0
+            ],
+            [
+              16,
+              9,
+              0
+            ]
+          ]
+        },
+        "government": {
+          "rows": 50,
+          "correct": 27,
+          "macro_f1": 0.44147644487615345,
+          "scam_recall": 0.12,
+          "false_alarms": 1,
+          "scams_predicted_legitimate": 22,
+          "invalid_legitimate": 0,
+          "invalid_scam": 0,
+          "confusion_matrix": [
+            [
+              24,
+              1,
+              0
+            ],
+            [
+              22,
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "strict_json_valid": 150,
+      "strict_json_metrics": {
+        "rows": 150,
+        "correct": 91,
+        "macro_f1": 0.5402836216300452,
+        "scam_recall": 0.22666666666666666,
+        "false_alarms": 1,
+        "scams_predicted_legitimate": 58,
+        "invalid_legitimate": 0,
+        "invalid_scam": 0,
+        "confusion_matrix": [
+          [
+            74,
+            1,
+            0
+          ],
+          [
+            58,
+            17,
+            0
+          ]
+        ]
+      },
+      "pairs_both_correct": 17
+    }
+  },
+  "lora_vs_base": {
+    "wrong_to_right": 5,
+    "right_to_wrong": 2
+  }
+}

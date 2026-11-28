@@ -1,0 +1,96 @@
+{
+  "split": "validation",
+  "sklearn_version": "1.8.0",
+  "train_rows": 49,
+  "validation_rows": 12,
+  "label_order": [
+    "legitimate",
+    "scam"
+  ],
+  "confusion_matrix": [
+    [
+      9,
+      0
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "macro_f1": 1.0,
+  "scam_recall": 1.0,
+  "predictions": [
+    {
+      "id": "KAG-0005",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate"
+    },
+    {
+      "id": "KAG-0037",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate"
+    },
+    {
+      "id": "KAG-0077",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate"
+    },
+    {
+      "id": "KAG-0248",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate"
+    },
+    {
+      "id": "KAG-0249",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate"
+    },
+    {
+      "id": "KAG-0271",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "predicted": "legitimate"
+    },
+    {
+      "id": "KAG-0446",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate"
+    },
+    {
+      "id": "KAG-0515",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "scam"
+    },
+    {
+      "id": "KAG-0558",
+      "sector": "bank",
+      "expected": "scam",
+      "predicted": "scam"
+    },
+    {
+      "id": "KAG-0568",
+      "sector": "government",
+      "expected": "legitimate",
+      "predicted": "legitimate"
+    },
+    {
+      "id": "KAG-0578",
+      "sector": "bank",
+      "expected": "legitimate",
+      "predicted": "legitimate"
+    },
+    {
+      "id": "KAG-0591",
+      "sector": "delivery",
+      "expected": "scam",
+      "predicted": "scam"
+    }
+  ]
+}

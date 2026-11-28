@@ -1,0 +1,205 @@
+{
+  "split": "validation",
+  "model": {
+    "rows": 12,
+    "correct": 11,
+    "macro_f1": 0.8991596638655461,
+    "scam_recall": 1.0,
+    "false_alarms": 1,
+    "scams_predicted_legitimate": 0,
+    "invalid_legitimate": 0,
+    "invalid_scam": 0,
+    "confusion_matrix": [
+      [
+        8,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ]
+    ]
+  },
+  "full_system": {
+    "rows": 12,
+    "correct": 11,
+    "macro_f1": 0.8991596638655461,
+    "scam_recall": 1.0,
+    "false_alarms": 1,
+    "scams_predicted_legitimate": 0,
+    "invalid_legitimate": 0,
+    "invalid_scam": 0,
+    "confusion_matrix": [
+      [
+        8,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ]
+    ]
+  },
+  "by_sector": {
+    "bank": {
+      "rows": 5,
+      "correct": 5,
+      "macro_f1": 1.0,
+      "scam_recall": 1.0,
+      "false_alarms": 0,
+      "scams_predicted_legitimate": 0,
+      "invalid_legitimate": 0,
+      "invalid_scam": 0,
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ]
+    },
+    "delivery": {
+      "rows": 4,
+      "correct": 4,
+      "macro_f1": 1.0,
+      "scam_recall": 1.0,
+      "false_alarms": 0,
+      "scams_predicted_legitimate": 0,
+      "invalid_legitimate": 0,
+      "invalid_scam": 0,
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "wrong_to_right": 0,
+  "right_to_wrong": 0,
+  "predictions": [
+    {
+      "id": "KAG-0005",
+      "sector": "government",
+      "expected": "legitimate",
+      "model_predicted": "legitimate",
+      "predicted": "legitimate",
+      "reason": "يعرض تعذّر التفعيل ويطلب التأكيد من المستخدم.",
+      "evidence": []
+    },
+    {
+      "id": "KAG-0037",
+      "sector": "bank",
+      "expected": "legitimate",
+      "model_predicted": "legitimate",
+      "predicted": "legitimate",
+      "reason": "يعرض تحديثًا عن أداء البطاقة أو تحديثًا لجهاز الخدمة.",
+      "evidence": []
+    },
+    {
+      "id": "KAG-0077",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "model_predicted": "legitimate",
+      "predicted": "legitimate",
+      "reason": "الرسالة تطلب زيارة رابط لتحديد موعد الاستلام.",
+      "evidence": []
+    },
+    {
+      "id": "KAG-0248",
+      "sector": "bank",
+      "expected": "legitimate",
+      "model_predicted": "legitimate",
+      "predicted": "legitimate",
+      "reason": "يعرض بيانات البطاقة أو تطبيق مباشر.",
+      "evidence": []
+    },
+    {
+      "id": "KAG-0249",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "model_predicted": "legitimate",
+      "predicted": "legitimate",
+      "reason": "إشعار بطلب شحنة من المستهلك.",
+      "evidence": []
+    },
+    {
+      "id": "KAG-0271",
+      "sector": "delivery",
+      "expected": "legitimate",
+      "model_predicted": "legitimate",
+      "predicted": "legitimate",
+      "reason": "يعرض الرسالة عن زيارة بوت أرامكس لتحديد مكان تسليم الشحنة.",
+      "evidence": []
+    },
+    {
+      "id": "KAG-0446",
+      "sector": "government",
+      "expected": "legitimate",
+      "model_predicted": "legitimate",
+      "predicted": "legitimate",
+      "reason": "يعرض رقم النفاذ الوطني الموحد للحد من الاحتيال.",
+      "evidence": []
+    },
+    {
+      "id": "KAG-0515",
+      "sector": "bank",
+      "expected": "scam",
+      "model_predicted": "scam",
+      "predicted": "scam",
+      "reason": "الإشعار يذكر إيقاف بطاقة الاهلي المصرفية، وهو يشير إلى أن الصرف قد أدى إلى إيقاف الصرف.",
+      "evidence": []
+    },
+    {
+      "id": "KAG-0558",
+      "sector": "bank",
+      "expected": "scam",
+      "model_predicted": "scam",
+      "predicted": "scam",
+      "reason": "الإشعار يذكر أن الصرف يُوقف ويُطلب من العميل يُعيد إيقافه.",
+      "evidence": []
+    },
+    {
+      "id": "KAG-0568",
+      "sector": "government",
+      "expected": "legitimate",
+      "model_predicted": "scam",
+      "predicted": "scam",
+      "reason": "يدّعي إيقاف الدخول من خلال رمز التأكيد.",
+      "evidence": []
+    },
+    {
+      "id": "KAG-0578",
+      "sector": "bank",
+      "expected": "legitimate",
+      "model_predicted": "legitimate",
+      "predicted": "legitimate",
+      "reason": "يعرض الرسالة تعليمًا ينصح بتجنب الاعتماد على الرموز أو الملفات المذكورة.",
+      "evidence": []
+    },
+    {
+      "id": "KAG-0591",
+      "sector": "delivery",
+      "expected": "scam",
+      "model_predicted": "scam",
+      "predicted": "scam",
+      "reason": "يدّعي دخول المستلم ويضغط على الرسالة لدفع الرسوم.",
+      "evidence": []
+    }
+  ]
+}
