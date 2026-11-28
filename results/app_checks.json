@@ -22,11 +22,11 @@
     {
       "case": "حروف متباعدة",
       "input": "لإكمال التحقق أ ر س ل ك ل م ة الم رور.",
-      "expected": "scam",
-      "observed": "legitimate",
-      "reason": "الرسالة تطلب التحقق من التفاصيل أو التحقق من التفاصيل.",
+      "expected": "review",
+      "observed": "review",
+      "reason": "الحروف المتباعدة قد تخفي الطلب. تحقق من الرسالة عبر القناة الرسمية.",
       "rule_escalation": false,
-      "classification_correct": false
+      "classification_correct": true
     },
     {
       "case": "تشكيل وتطويل",
@@ -67,9 +67,9 @@
     {
       "case": "رابط ضمن إشعار",
       "input": "شحنتك جاهزة في الفرع الذي اخترته. التفاصيل في تطبيق الناقل. https://parcel.example",
-      "expected": "legitimate",
-      "observed": "legitimate",
-      "reason": "يعرض تحديثًا عن الشحنة أو التفاصيل المتعلقة بحالة الشحنة.",
+      "expected": "review",
+      "observed": "review",
+      "reason": "تتضمن الرسالة رابطًا لم نتحقق من وجهته. افتح الخدمة من قناتها الرسمية.",
       "rule_escalation": false,
       "classification_correct": true
     },

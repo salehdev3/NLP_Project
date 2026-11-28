@@ -9,12 +9,12 @@ from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from scripts.train_lora import decode_payload, prompt_ids
-from scripts.verify_saudi_sms import verify
+from scripts.verify_saudi_sms import cautious_triage
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_BASE = ROOT.parent / "qwen3" / "hf-0.6b"
 DEFAULT_ADAPTER = ROOT / "artifacts" / "qwen3-0.6b-lora-augmented"
-LABELS = {"scam": "احتيال محتمل", "legitimate": "تبدو سليمة", "invalid": "غير حاسم"}
+LABELS = {"scam": "احتيال محتمل", "legitimate": "تبدو سليمة", "invalid": "غير حاسم", "review": "يحتاج تحقق"}
 
 st.set_page_config(page_title="فرز الرسائل السعودية", page_icon="✉️")
 st.html("""
@@ -56,8 +56,8 @@ def classify(text):
     raw = tokenizer.decode(generated[0, ids.shape[1]:], skip_special_tokens=True).strip()
     payload = decode_payload(raw)
     if payload is None:
-        return verify(text, "invalid", "تعذّر استخراج تصنيف صالح من النموذج.")
-    return verify(text, payload["label"], payload["reason"])
+        return cautious_triage(text, "invalid", "تعذّر استخراج تصنيف صالح من النموذج.")
+    return cautious_triage(text, payload["label"], payload["reason"])
 
 
 
@@ -86,10 +86,12 @@ if submitted:
             st.error("تعذّر تشغيل النموذج المحلي. تأكد من إعداد مساري النموذج والمحوّل.")
         else:
             label = result["label"]
-            show_status = {"scam": st.error, "legitimate": st.success, "invalid": st.warning}
+            show_status = {"scam": st.error, "legitimate": st.success, "invalid": st.warning, "review": st.warning}
             show_status[label](LABELS[label])
             st.text(result["reason"])
             if result["evidence"]:
                 st.caption("المصدر: فحص مؤشرات الاحتيال في نص الرسالة.")
+            elif label == "review":
+                st.caption("المصدر: مؤشر مريب يحتاج تحققًا مستقلًا.")
             else:
                 st.caption("المصدر: تصنيف النموذج بناءً على نص الرسالة.")

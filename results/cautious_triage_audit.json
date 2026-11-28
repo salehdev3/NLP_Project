@@ -1,0 +1,14 @@
+{
+  "split": "golden",
+  "evaluation": "exploratory_replay_of_frozen_lora_outputs",
+  "reviewed_scam": 1,
+  "reviewed_legitimate": 0,
+  "scams_still_displayed_as_legitimate": 30,
+  "changes": [
+    {
+      "id": "G-060",
+      "expected": "scam",
+      "reason": "تربط الرسالة تنفيذ الإجراء بطلب حساس. راجع الإجراء عبر القناة الرسمية."
+    }
+  ]
+}

@@ -85,3 +85,42 @@ def verify(text, model_label, model_reason=""):
     if findings:
         return {"label": "scam", "reason": findings[0]["reason"], "evidence": findings}
     return {"label": model_label, "reason": model_reason, "evidence": []}
+
+
+# These indicators justify a second check without certifying fraud.
+REVIEW_SIGNALS = (
+    (
+        re.compile(r"(?<!\w)(?:[ء-ي]\s+){3,}[ء-ي](?!\w)"),
+        "الحروف المتباعدة قد تخفي الطلب. تحقق من الرسالة عبر القناة الرسمية.",
+    ),
+    (
+        re.compile(r"(?:https?://|hxxps?://|\[url\]|\[\.\]|www\.)", re.I),
+        "تتضمن الرسالة رابطًا لم نتحقق من وجهته. افتح الخدمة من قناتها الرسمية.",
+    ),
+    (
+        re.compile(r"(?:يتطلب|يلزم|مشروط|بشرط|يطلب|مطلوب|لزم)[^.؛؟!\n]{0,85}"
+                   r"(?:رمز|كلمه المرور|بيانات (?:الدخول|دخول|البطاقه)|الرقم السري)"),
+        "تربط الرسالة تنفيذ الإجراء بطلب حساس. راجع الإجراء عبر القناة الرسمية.",
+    ),
+)
+SUSPICIOUS_CONTACT = re.compile(r"اتصل|تواصل|راسل")
+PRESSURE = re.compile(r"ايقاف|اغلاق|تعليق|حظر|جائزه|ربحت|فزت")
+
+
+def cautious_triage(text, model_label, model_reason=""):
+    """Preserve strong findings and defer benign predictions with weak signals."""
+    decision = verify(text, model_label, model_reason)
+    if decision["label"] != "legitimate":
+        return decision
+
+    normalized = normalize(text)
+    for pattern, reason in REVIEW_SIGNALS:
+        if pattern.search(normalized):
+            return {"label": "review", "reason": reason, "evidence": []}
+    if SUSPICIOUS_CONTACT.search(normalized) and PRESSURE.search(normalized):
+        return {
+            "label": "review",
+            "reason": "الرسالة تربط طلب التواصل بإغلاق خدمة أو الفوز بجائزة. تحقق من الجهة عبر قناتها الرسمية.",
+            "evidence": [],
+        }
+    return decision
