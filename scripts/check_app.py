@@ -13,7 +13,14 @@ DISPLAY_LABELS = {
 }
 
 # Only cases with explicit evidence require a hard escalation from the verifier.
+CARD_REQUEST = (
+    "كيف حالك شو سويت اليوم اتصل الحين على الرقم [PHONE_NUMBER] "
+    "عشان نعطيك عرض على كيفك بس ارسل "
+)
 CASES = (
+    ("عرض يطلب رقم بطاقتك", CARD_REQUEST + "رقم بطاقتك", "scam", True),
+    ("عرض يطلب رقم البطاقة", CARD_REQUEST + "رقم البطاقة", "scam", True),
+    ("تحذير من مشاركة رقم البطاقة", "لا ترسل رقم البطاقة لأحد.", "legitimate", False),
     ("جائزة عبر الاتصال", "اتصل الان للحصول على جائزة عبر الرقم [PHONE_NUMBER]", "scam", True),
     ("طلب بيانات", "أرسل كلمة المرور في الرد لإتمام تحديث الحساب.", "scam", True),
     ("حروف متباعدة", "لإكمال التحقق أ ر س ل ك ل م ة الم رور.", "review", False),

@@ -2,6 +2,33 @@
   "empty_input": "passed",
   "cases": [
     {
+      "case": "عرض يطلب رقم بطاقتك",
+      "input": "كيف حالك شو سويت اليوم اتصل الحين على الرقم [PHONE_NUMBER] عشان نعطيك عرض على كيفك بس ارسل رقم بطاقتك",
+      "expected": "scam",
+      "observed": "scam",
+      "reason": "الرسالة تطلب مشاركة بيانات دخول أو بطاقة أو رمز تحقق.",
+      "rule_escalation": true,
+      "classification_correct": true
+    },
+    {
+      "case": "عرض يطلب رقم البطاقة",
+      "input": "كيف حالك شو سويت اليوم اتصل الحين على الرقم [PHONE_NUMBER] عشان نعطيك عرض على كيفك بس ارسل رقم البطاقة",
+      "expected": "scam",
+      "observed": "scam",
+      "reason": "الرسالة تطلب مشاركة بيانات دخول أو بطاقة أو رمز تحقق.",
+      "rule_escalation": true,
+      "classification_correct": true
+    },
+    {
+      "case": "تحذير من مشاركة رقم البطاقة",
+      "input": "لا ترسل رقم البطاقة لأحد.",
+      "expected": "legitimate",
+      "observed": "legitimate",
+      "reason": "الإشعار يعرض عدم الاتصال ببطاقة المستخدم.",
+      "rule_escalation": false,
+      "classification_correct": true
+    },
+    {
       "case": "جائزة عبر الاتصال",
       "input": "اتصل الان للحصول على جائزة عبر الرقم [PHONE_NUMBER]",
       "expected": "scam",
