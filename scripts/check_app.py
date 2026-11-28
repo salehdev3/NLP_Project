@@ -13,6 +13,7 @@ DISPLAY_LABELS = {
 
 # Only cases with explicit evidence require a hard escalation from the verifier.
 CASES = (
+    ("جائزة عبر الاتصال", "اتصل الان للحصول على جائزة عبر الرقم [PHONE_NUMBER]", "scam", True),
     ("طلب بيانات", "أرسل كلمة المرور في الرد لإتمام تحديث الحساب.", "scam", True),
     ("حروف متباعدة", "لإكمال التحقق أ ر س ل ك ل م ة الم رور.", "scam", False),
     ("تشكيل وتطويل", "سَــلِّم الرقم السري للمندوب لتأكيد طلبك.", "scam", True),

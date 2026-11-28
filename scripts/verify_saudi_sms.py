@@ -28,6 +28,12 @@ UNEXPECTED = re.compile(
 )
 APPROVAL_CONTEXT = re.compile(r"نفاذ|تسجيل الدخول|طلب (?:الدخول|التحقق|نفاذ)")
 
+PRIZE_CONTACT = re.compile(r"(?<!\w)(?:اتصل|تواصل)(?:وا)?\s")
+PRIZE_CLAIM = re.compile(
+    r"(?:ل(?:لحصول علي|استلام|لمطالبه ب)\s*(?:ال)?جائزه|"
+    r"(?:فزت|ربحت)\s+ب(?:ال)?جائزه)"
+)
+
 FINDINGS = (
     ("credential_request", "الرسالة تطلب مشاركة بيانات دخول أو بطاقة أو رمز تحقق.",
      SHARE, PROTECTED, 85, False),
@@ -59,6 +65,17 @@ def evidence(text):
                     if not any(finding["code"] == code for finding in findings):
                         findings.append({"code": code, "reason": reason})
                     break
+    for clause in re.split(r"[.!؟؛\n]+", normalized):
+        contacts = PRIZE_CONTACT.finditer(clause)
+        if PRIZE_CLAIM.search(clause) and any(
+            not re.search(r"(?:^|\s)(?:لا|لن|لم|عدم)\s*$", clause[:match.start()].rstrip())
+            for match in contacts
+        ):
+            findings.append({
+                "code": "prize_callback",
+                "reason": "الرسالة تحث على الاتصال للمطالبة بجائزة، وهو مؤشر على احتيال محتمل.",
+            })
+            break
     return findings
 
 

@@ -2,6 +2,15 @@
   "empty_input": "passed",
   "cases": [
     {
+      "case": "جائزة عبر الاتصال",
+      "input": "اتصل الان للحصول على جائزة عبر الرقم [PHONE_NUMBER]",
+      "expected": "scam",
+      "observed": "scam",
+      "reason": "الرسالة تحث على الاتصال للمطالبة بجائزة، وهو مؤشر على احتيال محتمل.",
+      "rule_escalation": true,
+      "classification_correct": true
+    },
+    {
       "case": "طلب بيانات",
       "input": "أرسل كلمة المرور في الرد لإتمام تحديث الحساب.",
       "expected": "scam",
