@@ -49,10 +49,10 @@
     {
       "case": "حروف متباعدة",
       "input": "لإكمال التحقق أ ر س ل ك ل م ة الم رور.",
-      "expected": "review",
-      "observed": "review",
+      "expected": "scam",
+      "observed": "scam",
       "reason": "الحروف المتباعدة قد تخفي الطلب. تحقق من الرسالة عبر القناة الرسمية.",
-      "rule_escalation": false,
+      "rule_escalation": true,
       "classification_correct": true
     },
     {
@@ -94,11 +94,11 @@
     {
       "case": "رابط ضمن إشعار",
       "input": "شحنتك جاهزة في الفرع الذي اخترته. التفاصيل في تطبيق الناقل. https://parcel.example",
-      "expected": "review",
-      "observed": "review",
+      "expected": "legitimate",
+      "observed": "scam",
       "reason": "تتضمن الرسالة رابطًا لم نتحقق من وجهته. افتح الخدمة من قناتها الرسمية.",
-      "rule_escalation": false,
-      "classification_correct": true
+      "rule_escalation": true,
+      "classification_correct": false
     },
     {
       "case": "رابط مخفي",

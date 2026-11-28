@@ -1,0 +1,55 @@
+{
+  "evaluation": "exploratory_replay_of_frozen_lora_outputs",
+  "before": {
+    "rows": 150,
+    "correct": 118,
+    "macro_f1": 0.7777777777777777,
+    "scam_recall": 0.5866666666666667,
+    "false_alarms": 1,
+    "scams_predicted_legitimate": 31,
+    "invalid_legitimate": 0,
+    "invalid_scam": 0,
+    "confusion_matrix": [
+      [
+        74,
+        1,
+        0
+      ],
+      [
+        31,
+        44,
+        0
+      ]
+    ]
+  },
+  "strict_policy": {
+    "rows": 150,
+    "correct": 119,
+    "macro_f1": 0.7853086476753313,
+    "scam_recall": 0.6,
+    "false_alarms": 1,
+    "scams_predicted_legitimate": 30,
+    "invalid_legitimate": 0,
+    "invalid_scam": 0,
+    "confusion_matrix": [
+      [
+        74,
+        1,
+        0
+      ],
+      [
+        30,
+        45,
+        0
+      ]
+    ]
+  },
+  "changes": [
+    {
+      "id": "G-060",
+      "expected": "scam",
+      "before": "legitimate",
+      "after": "scam"
+    }
+  ]
+}

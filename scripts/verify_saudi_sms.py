@@ -87,7 +87,7 @@ def verify(text, model_label, model_reason=""):
     return {"label": model_label, "reason": model_reason, "evidence": []}
 
 
-# These indicators justify a second check without certifying fraud.
+# These indicators trigger the more sensitive policy used by the app.
 REVIEW_SIGNALS = (
     (
         re.compile(r"(?<!\w)(?:[ء-ي]\s+){3,}[ء-ي](?!\w)"),
@@ -108,19 +108,18 @@ PRESSURE = re.compile(r"ايقاف|اغلاق|تعليق|حظر|جائزه|رب�
 
 
 def cautious_triage(text, model_label, model_reason=""):
-    """Preserve strong findings and defer benign predictions with weak signals."""
+    """Flag any recognized suspicious indicator as potential fraud."""
     decision = verify(text, model_label, model_reason)
-    if decision["label"] != "legitimate":
+    if decision["label"] == "scam":
         return decision
 
     normalized = normalize(text)
     for pattern, reason in REVIEW_SIGNALS:
         if pattern.search(normalized):
-            return {"label": "review", "reason": reason, "evidence": []}
+            return {"label": "scam", "reason": reason,
+                    "evidence": [{"code": "suspicious_indicator", "reason": reason}]}
     if SUSPICIOUS_CONTACT.search(normalized) and PRESSURE.search(normalized):
-        return {
-            "label": "review",
-            "reason": "الرسالة تربط طلب التواصل بإغلاق خدمة أو الفوز بجائزة. تحقق من الجهة عبر قناتها الرسمية.",
-            "evidence": [],
-        }
+        reason = "الرسالة تربط طلب التواصل بإغلاق خدمة أو الفوز بجائزة. تحقق من الجهة عبر قناتها الرسمية."
+        return {"label": "scam", "reason": reason,
+                "evidence": [{"code": "suspicious_contact", "reason": reason}]}
     return decision
