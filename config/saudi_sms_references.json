@@ -1,10 +1,10 @@
 {
-  "SPL": {"domains": ["splonline.com.sa"], "approved_senders": [], "observed_senders": ["SBL"]},
-  "SMSA": {"domains": ["smsaexpress.com"], "approved_senders": [], "observed_senders": ["smsa", "smsaexpress"]},
+  "SPL": {"domains": ["splonline.com.sa"], "approved_senders": ["SBL"]},
+  "SMSA": {"domains": ["smsaexpress.com"], "approved_senders": ["smsa", "smsaexpress"]},
   "Absher": {"domains": ["absher.sa"], "approved_senders": []},
   "Nafath": {"domains": ["iam.gov.sa"], "approved_senders": []},
-  "Al Rajhi": {"domains": ["alrajhibank.com.sa"], "approved_senders": [], "observed_senders": ["AlrajhiBank"]},
-  "Riyad Bank": {"domains": ["riyadbank.com"], "approved_senders": [], "observed_senders": ["Riyadbank"]},
-  "SNB": {"domains": ["alahli.com"], "approved_senders": [], "observed_senders": ["snb-alahli"]},
-  "Aramex": {"domains": ["aramex.com"], "approved_senders": [], "observed_senders": ["aramex"]}
+  "Al Rajhi": {"domains": ["alrajhibank.com.sa"], "approved_senders": ["AlrajhiBank"]},
+  "Riyad Bank": {"domains": ["riyadbank.com"], "approved_senders": ["Riyadbank"]},
+  "SNB": {"domains": ["alahli.com"], "approved_senders": ["snb-alahli"]},
+  "Aramex": {"domains": ["aramex.com"], "approved_senders": ["aramex"]}
 }

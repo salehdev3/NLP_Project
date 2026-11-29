@@ -66,19 +66,29 @@ def main():
     app.button[0].click().run()
     assert not app.exception and app.warning[0].value == "يحتاج تحقق"
     assert any("يطابق مرجع الجهة" in item.value for item in app.text)
-    metadata_check = {"domain": "matched", "sender": "unverified", "decision": "review"}
+    assert any("معرّف المرسل لا يطابق" in item.value for item in app.text)
+    metadata_check = {"domain": "matched", "sender": "mismatch", "decision": "review"}
 
     app.text_input[0].set_value(" sbl ")
+    app.text_area[0].set_value("لا ترسل رقم البطاقة لأحد.")
     app.button[0].click().run()
-    assert not app.exception and app.warning[0].value == "يحتاج تحقق"
-    assert any("يطابق اسمًا أضافه فريق المشروع" in item.value for item in app.text)
-    observed_sender_check = {"id": "SBL", "organization": "SPL", "decision": "review"}
+    assert not app.exception and app.success[0].value == "تبدو سليمة"
+    assert any("يطابق قائمة المشروع المعتمدة" in item.value for item in app.text)
+
+    app.text_area[0].set_value("أرسل رقم بطاقتك في الرد لتحديث طلبك.")
+    app.button[0].click().run()
+    assert not app.exception and app.error[0].value == "احتيال محتمل"
+    assert any("يطابق قائمة المشروع المعتمدة" in item.value for item in app.text)
+    sender_check = {
+        "id": "SBL", "organization": "SPL", "sender": "matched",
+        "legitimate_message_decision": "legitimate", "credential_request_decision": "scam",
+    }
     (ROOT / "results/app_checks.json").write_text(
         json.dumps({
             "empty_input": "passed",
             "cases": results,
             "metadata_check": metadata_check,
-            "observed_sender_check": observed_sender_check,
+            "approved_sender_check": sender_check,
         }, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )

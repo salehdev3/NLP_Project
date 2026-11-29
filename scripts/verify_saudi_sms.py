@@ -127,12 +127,7 @@ def check_metadata(text, reference=None, sender=""):
     sender_key = sender.strip().casefold()
     if sender_key:
         if sender_key in {item.casefold() for item in senders}:
-            findings.append({"code": "sender_match", "reason": "معرّف المرسل يطابق القائمة المرجعية."})
-        elif sender_key in {item.casefold() for item in reference.get("observed_senders", ())}:
-            findings.append({
-                "code": "sender_observed",
-                "reason": "معرّف المرسل يطابق اسمًا أضافه فريق المشروع وينتظر التوثيق من الجهة.",
-            })
+            findings.append({"code": "sender_match", "reason": "معرّف المرسل يطابق قائمة المشروع المعتمدة."})
         elif not senders:
             findings.append({"code": "sender_unverified", "reason": "لا توجد قائمة موثقة لمعرّفات مرسل هذه الجهة."})
         else:
@@ -153,7 +148,7 @@ def cautious_triage(text, model_label, model_reason="", *, reference=None, sende
         reason = "الرسالة تربط طلب التواصل بإغلاق خدمة أو الفوز بجائزة."
     if not reason:
         reason = next((item["reason"] for item in metadata if item["code"] in {
-            "domain_mismatch", "domain_unverified", "sender_mismatch", "sender_unverified", "sender_observed",
+            "domain_mismatch", "domain_unverified", "sender_mismatch", "sender_unverified",
         }), "")
     if reason:
         return {"label": "review", "reason": reason, "evidence": findings, "evidence_strength": "محدودة"}

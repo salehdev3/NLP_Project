@@ -130,12 +130,14 @@
   ],
   "metadata_check": {
     "domain": "matched",
-    "sender": "unverified",
+    "sender": "mismatch",
     "decision": "review"
   },
-  "observed_sender_check": {
+  "approved_sender_check": {
     "id": "SBL",
     "organization": "SPL",
-    "decision": "review"
+    "sender": "matched",
+    "legitimate_message_decision": "legitimate",
+    "credential_request_decision": "scam"
   }
 }
