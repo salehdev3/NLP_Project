@@ -19,6 +19,7 @@ python -m streamlit run app.py
 
 ## النتائج والتحقق
 
+- [محوّل LoRA الموسّع وبطاقة النموذج على Hugging Face](https://huggingface.co/NLPSMS/qwen3-0.6b-saudi-sms-lora) متاحان للحسابات المصرّح لها بالوصول إلى المستودع الخاص.
 - [الاختبار الذهبي وتوثيقه](data/golden/README.md)
 - [بيانات التطوير والتدريب](data/development/README.md)
 - [تقرير مقارنة النماذج والنظام الكامل](results/golden_report.md)
