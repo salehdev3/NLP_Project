@@ -26,30 +26,37 @@ def save(name, data):
     temporary.replace(path)
 
 
-def score(rows, strict=False):
+def score(rows, strict=False, *, allow_review=False):
     def prediction(row):
         return "invalid" if strict and not row["strict_json_valid"] else row["predicted"]
 
+    prediction_order = (*LABELS, "invalid", "review") if allow_review else (*LABELS, "invalid")
+    assert all(prediction(row) in prediction_order for row in rows)
     matrix = [
         [sum(row["expected"] == expected and prediction(row) == predicted for row in rows)
-         for predicted in (*LABELS, "invalid")]
+         for predicted in prediction_order]
         for expected in LABELS
     ]
     f1 = []
     for index in range(2):
         denominator = sum(matrix[index]) + sum(row[index] for row in matrix)
         f1.append(2 * matrix[index][index] / denominator if denominator else 0)
-    return {
+    report = {
         "rows": len(rows),
         "correct": matrix[0][0] + matrix[1][1],
         "macro_f1": sum(f1) / 2,
-        "scam_recall": matrix[1][1] / sum(matrix[1]),
+        "scam_recall": matrix[1][1] / sum(matrix[1]) if sum(matrix[1]) else None,
         "false_alarms": matrix[0][1],
         "scams_predicted_legitimate": matrix[1][0],
         "invalid_legitimate": matrix[0][2],
         "invalid_scam": matrix[1][2],
         "confusion_matrix": matrix,
     }
+    if allow_review:
+        report["review_legitimate"] = matrix[0][3]
+        report["review_scam"] = matrix[1][3]
+        report["prediction_order"] = prediction_order
+    return report
 
 
 def tfidf(gold, train):
