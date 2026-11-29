@@ -73,7 +73,11 @@ with st.form("classify_sms", clear_on_submit=False):
         max_chars=1500,
     )
     organization = st.selectbox("الجهة المذكورة (اختياري)", ("غير محددة", *REFERENCES))
-    sender = st.text_input("معرّف المرسل كما ظهر على الهاتف (اختياري)", max_chars=40)
+    sender = st.text_input(
+        "معرّف المرسل كما ظهر على الهاتف (اختياري)",
+        max_chars=40,
+        help="اختر الجهة المذكورة لمقارنة معرّف المرسل بقائمتها المرجعية.",
+    )
     submitted = st.form_submit_button("تحليل الرسالة", type="primary")
 
 if submitted:

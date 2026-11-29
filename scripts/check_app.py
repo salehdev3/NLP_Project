@@ -67,8 +67,19 @@ def main():
     assert not app.exception and app.warning[0].value == "يحتاج تحقق"
     assert any("يطابق مرجع الجهة" in item.value for item in app.text)
     metadata_check = {"domain": "matched", "sender": "unverified", "decision": "review"}
+
+    app.text_input[0].set_value(" sbl ")
+    app.button[0].click().run()
+    assert not app.exception and app.warning[0].value == "يحتاج تحقق"
+    assert any("يطابق اسمًا أضافه فريق المشروع" in item.value for item in app.text)
+    observed_sender_check = {"id": "SBL", "organization": "SPL", "decision": "review"}
     (ROOT / "results/app_checks.json").write_text(
-        json.dumps({"empty_input": "passed", "cases": results, "metadata_check": metadata_check}, ensure_ascii=False, indent=2) + "\n",
+        json.dumps({
+            "empty_input": "passed",
+            "cases": results,
+            "metadata_check": metadata_check,
+            "observed_sender_check": observed_sender_check,
+        }, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 

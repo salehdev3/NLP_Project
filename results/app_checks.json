@@ -132,5 +132,10 @@
     "domain": "matched",
     "sender": "unverified",
     "decision": "review"
+  },
+  "observed_sender_check": {
+    "id": "SBL",
+    "organization": "SPL",
+    "decision": "review"
   }
 }
