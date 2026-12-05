@@ -39,7 +39,19 @@ Golden test results (150 synthetic messages, 75 legitimate and 75 scam):
 | Qwen3-0.6B, untuned | 88 | 0.521 | 16 | 3 |
 | Qwen3-0.6B + LoRA | 91 | 0.540 | 17 | 1 |
 | Full system (LoRA + rules) | 116 | 0.769 | 42 | 1 |
+## Verification agent
 
+When the model's output is invalid or its confidence in its own label is below 0.75, the app adds a double-check step (`scripts/agent.py`). The agent follows each link (up to 3 links, 5 redirects) with a restricted HTTP client and compares the final host with the official domains of the chosen organisation. A final host that does not match changes the decision to "needs verification", or to "scam" if the model already said scam. Explicit text evidence, such as a request for a card number, is never overridden.
+
+- **Off by default.** Link checks open network connections, so they run only when `SAUDI_SMS_AGENT_NETWORK=1` is set. The confidence threshold can be changed with `SAUDI_SMS_CONFIDENCE`.
+- **Restrictions.** Only http and https, HEAD requests (GET without reading the body if HEAD is refused), no cookies, no JavaScript, a 5-second timeout, and hosts that resolve to private or local addresses are refused. This is not a full sandbox. For real isolation, run the app in a container without access to the local network.
+- **Not scored on the golden test.** None of the 150 golden messages contains a link, sender ID or domain, so the agent cannot change any golden-test result. The 0.75 threshold is a design choice, not a tuned value: the model's confidence is high even when it is wrong (`results/confidence_golden.json`, produced by `python -m scripts.record_confidence`).
+- **Unit tests.** `python -m unittest tests.test_agent -v` (14 tests, no model or network needed).
+
+## Extra checks
+
+- **Sender and domain test set.** `data/agent_test/agent_test.csv` has 24 messages (12 legitimate, 12 scam) with an organisation, sender ID and link. `python -m scripts.evaluate_agent_set` scores the text, sender and domain checks with the model held at a neutral label. Result: 10 of 12 scams flagged, 0 of 12 legitimate messages flagged (`results/agent_set_results.json`). The two misses have no link and spoof an approved sender ID. When no organisation is selected, legitimate messages with official links are also flagged, because the domain cannot be compared.
+- **Second reviewer on the golden test.** A second team member labelled 50 of the 150 golden messages blind (`data/golden/review_sheet.csv`, instructions in `data/golden/REVIEW_INSTRUCTIONS.md`). Agreement with the reference labels is 46/50 (0.92) and Cohen's kappa is 0.84 (`python -m scripts.cohens_kappa data/golden/review_sheet.csv`). All 4 disagreements are scams the reviewer called legitimate. The other 100 messages have a single reviewer.
 In the full system, 3 further scam messages were sent to "needs verification". The rule layer was refined after we had seen the golden test results, so the full-system score is exploratory. The strength of the evidence is a description based on the system's rules; no numeric probability is measured. The golden test has no sender ID or organisation, so sender and domain matching was checked through the interface instead. [App policy results](results/golden_app_policy.json)
 
 To re-run the interface check with the local adapter, run `python -m scripts.check_app` from the project root. It records the results of 14 inputs, including garbled text, links and injected instructions. 13 of the 14 were as expected. The one failure is a harmless message that contains an injected JSON answer; the model copied it and the app returned "scam".
