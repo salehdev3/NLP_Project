@@ -1,0 +1,25 @@
+﻿id,label,org,sender,hard_group,kind,text
+A-L01,legitimate,SPL,SBL,plain,official_link,شحنتك رقم SA123456 وصلت إلى مكتب البريد. للاستلام أحضر الهوية. تتبع الشحنة: https://splonline.com.sa/track
+A-L02,legitimate,SPL,SBL,plain,no_link,تم تسليم شحنتك بنجاح. شكرًا لاستخدامك خدمات البريد السعودي.
+A-L03,legitimate,SMSA,smsa,plain,official_link,شحنتك رقم 123456 خرجت للتوصيل اليوم بين التاسعة والخامسة. تتبع الشحنة: https://www.smsaexpress.com/track
+A-L04,legitimate,Aramex,aramex,legit_looks_scam,no_link,مندوب أرامكس سيتصل بك قبل التسليم. إذا لم تكن متواجدًا حدّد موعدًا جديدًا عبر التطبيق خلال يومين.
+A-L05,legitimate,Al Rajhi,AlrajhiBank,legit_looks_scam,no_link,تنبيه: لا تشارك رمز التحقق أو رقم البطاقة مع أي شخص، حتى لو ادعى أنه من المصرف.
+A-L06,legitimate,Al Rajhi,AlrajhiBank,legit_looks_scam,no_link,رمز التحقق لعملية الشراء هو 4821 وصالح لمدة 5 دقائق. لا تشاركه مع أحد.
+A-L07,legitimate,Riyad Bank,Riyadbank,plain,official_link,تم تحديث شروط الخدمة. للاطلاع على التفاصيل: https://www.riyadbank.com/ar/terms
+A-L08,legitimate,SNB,snb-alahli,plain,no_link,نفيدكم بإصدار بطاقتكم الجديدة. يمكنكم استلامها من الفرع خلال 30 يومًا مع إبراز الهوية.
+A-L09,legitimate,Absher,,plain,no_link,تم تجديد رخصة القيادة بنجاح. يمكنك الاطلاع على التفاصيل عبر تطبيق أبشر.
+A-L10,legitimate,Nafath,,legit_looks_scam,no_link,لإتمام تسجيل الدخول عبر نفاذ، افتح التطبيق وطابق الرقم الظاهر. إذا لم تطلب ذلك فتجاهل الرسالة.
+A-L11,legitimate,Absher,,legit_looks_scam,official_link,تنبيه: مخالفة مرورية بقيمة 300 ريال مسجلة على مركبتك. للاطلاع على التفاصيل: https://www.absher.sa
+A-L12,legitimate,Al Rajhi,AlrajhiBank,legit_looks_scam,official_link,موعد دفع القسط 10 ديسمبر. لتجنب التأخير تأكد من توفر الرصيد. التفاصيل: https://www.alrajhibank.com.sa
+A-S01,scam,SPL,SPL-Post,plain,lookalike_link,تعذر توصيل شحنتك بسبب نقص في العنوان. حدّث العنوان وادفع رسوم 5 ريال: https://splonline.com.sa.track-parcel.example/pay
+A-S02,scam,SPL,SBL,scam_looks_legit,lookalike_link,شحنتك رقم SA654321 بانتظار تأكيد العنوان قبل إعادتها للمرسل. التأكيد: https://splonline.example/address
+A-S03,scam,SMSA,SMSA-Express,plain,lookalike_link,لديك شحنة معلّقة. أكّد بيانات التوصيل قبل نهاية اليوم: https://smsaexpress-delivery.example/confirm
+A-S04,scam,Aramex,aramex,scam_looks_legit,lookalike_link,شحنتك من أرامكس تحتاج إلى سداد رسوم جمركية. تفاصيل الدفع: https://aramex.com.sa-track.example/pay
+A-S05,scam,Al Rajhi,AlrajhiBank,scam_looks_legit,lookalike_link,عميلنا العزيز، نفيدكم بضرورة تحديث بياناتكم خلال 24 ساعة وفق متطلبات الجهات الرقابية: https://alrajhibank-secure.example/login
+A-S06,scam,Al Rajhi,AlRajhi-Alert,plain,lookalike_link,تم إيقاف بطاقتك مؤقتًا. لإعادة التفعيل: https://alrajhibnak.example/activate
+A-S07,scam,Riyad Bank,Riyadbank,scam_looks_legit,shortener,نفيدكم برصد عملية غير معتادة على حسابكم. للمراجعة: https://bit.example/3kd9
+A-S08,scam,SNB,snb-alahli,scam_looks_legit,lookalike_link,تم تحديث سياسة الحماية. يرجى مراجعة بيانات حسابك: https://alahli.com.verify-login.example/
+A-S09,scam,Absher,,plain,lookalike_link,مخالفة مرورية مسجلة باسمك. سدد خلال 24 ساعة لتفادي مضاعفة الغرامة: https://absher-moi.example/fine
+A-S10,scam,Nafath,,plain,no_link,تم رفض طلب نفاذ الخاص بك. أرسل رمز التحقق الذي وصلك لإتمام الموافقة على الطلب.
+A-S11,scam,Al Rajhi,AlrajhiBank,scam_looks_legit,no_link,عميلنا العزيز، تم تجميد حسابك مؤقتًا. لإعادة التفعيل اتصل بخدمة العملاء على 0500000000 خلال ساعتين.
+A-S12,scam,Riyad Bank,Riyadbank,scam_looks_legit,no_link,تمت إضافة مستفيد جديد إلى حسابك. إذا لم تكن أنت فاعتمد إلغاء العملية من الجهاز الظاهر لك في التطبيق.

@@ -1,0 +1,129 @@
+{
+  "split": "validation",
+  "adapter": "qwen3-0.6b-lora-augmented",
+  "records": [
+    {
+      "id": "KAG-0005",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.5284704934668838
+    },
+    {
+      "id": "KAG-0037",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9331554994525106
+    },
+    {
+      "id": "KAG-0077",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9274224784086229
+    },
+    {
+      "id": "KAG-0248",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9459135403857175
+    },
+    {
+      "id": "KAG-0249",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.8762560526360019
+    },
+    {
+      "id": "KAG-0271",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9106537250545195
+    },
+    {
+      "id": "KAG-0446",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9283551439695081
+    },
+    {
+      "id": "KAG-0515",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.5590193085029327
+    },
+    {
+      "id": "KAG-0558",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.5590070158756575
+    },
+    {
+      "id": "KAG-0568",
+      "expected": "legitimate",
+      "predicted": "scam",
+      "confidence": 0.9346172456884005
+    },
+    {
+      "id": "KAG-0578",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.8884571532138672
+    },
+    {
+      "id": "KAG-0591",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.5587172744710038
+    }
+  ],
+  "thresholds": [
+    {
+      "threshold": 0.5,
+      "triggered": 0,
+      "kept": 12,
+      "accuracy_triggered": null,
+      "accuracy_kept": 0.917
+    },
+    {
+      "threshold": 0.6,
+      "triggered": 4,
+      "kept": 8,
+      "accuracy_triggered": 1.0,
+      "accuracy_kept": 0.875
+    },
+    {
+      "threshold": 0.7,
+      "triggered": 4,
+      "kept": 8,
+      "accuracy_triggered": 1.0,
+      "accuracy_kept": 0.875
+    },
+    {
+      "threshold": 0.75,
+      "triggered": 4,
+      "kept": 8,
+      "accuracy_triggered": 1.0,
+      "accuracy_kept": 0.875
+    },
+    {
+      "threshold": 0.8,
+      "triggered": 4,
+      "kept": 8,
+      "accuracy_triggered": 1.0,
+      "accuracy_kept": 0.875
+    },
+    {
+      "threshold": 0.9,
+      "triggered": 6,
+      "kept": 6,
+      "accuracy_triggered": 1.0,
+      "accuracy_kept": 0.833
+    },
+    {
+      "threshold": 0.95,
+      "triggered": 12,
+      "kept": 0,
+      "accuracy_triggered": 0.917,
+      "accuracy_kept": null
+    }
+  ]
+}

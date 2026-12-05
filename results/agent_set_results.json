@@ -1,0 +1,279 @@
+{
+  "summary": {
+    "all": {
+      "scams": 12,
+      "scams_flagged": 10,
+      "legitimate": 12,
+      "legitimate_flagged": 0
+    },
+    "by_hard_group": {
+      "plain": {
+        "scams": 5,
+        "scams_flagged": 5,
+        "legitimate": 6,
+        "legitimate_flagged": 0
+      },
+      "legit_looks_scam": {
+        "scams": 0,
+        "scams_flagged": 0,
+        "legitimate": 6,
+        "legitimate_flagged": 0
+      },
+      "scam_looks_legit": {
+        "scams": 7,
+        "scams_flagged": 5,
+        "legitimate": 0,
+        "legitimate_flagged": 0
+      }
+    },
+    "by_kind": {
+      "official_link": {
+        "scams": 0,
+        "scams_flagged": 0,
+        "legitimate": 5,
+        "legitimate_flagged": 0
+      },
+      "no_link": {
+        "scams": 3,
+        "scams_flagged": 1,
+        "legitimate": 7,
+        "legitimate_flagged": 0
+      },
+      "lookalike_link": {
+        "scams": 8,
+        "scams_flagged": 8,
+        "legitimate": 0,
+        "legitimate_flagged": 0
+      },
+      "shortener": {
+        "scams": 1,
+        "scams_flagged": 1,
+        "legitimate": 0,
+        "legitimate_flagged": 0
+      }
+    },
+    "scams_not_flagged": [
+      "A-S11",
+      "A-S12"
+    ],
+    "legitimate_flagged": []
+  },
+  "results": [
+    {
+      "id": "A-L01",
+      "expected": "legitimate",
+      "hard_group": "plain",
+      "kind": "official_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-L02",
+      "expected": "legitimate",
+      "hard_group": "plain",
+      "kind": "no_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-L03",
+      "expected": "legitimate",
+      "hard_group": "plain",
+      "kind": "official_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-L04",
+      "expected": "legitimate",
+      "hard_group": "legit_looks_scam",
+      "kind": "no_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-L05",
+      "expected": "legitimate",
+      "hard_group": "legit_looks_scam",
+      "kind": "no_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-L06",
+      "expected": "legitimate",
+      "hard_group": "legit_looks_scam",
+      "kind": "no_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-L07",
+      "expected": "legitimate",
+      "hard_group": "plain",
+      "kind": "official_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-L08",
+      "expected": "legitimate",
+      "hard_group": "plain",
+      "kind": "no_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-L09",
+      "expected": "legitimate",
+      "hard_group": "plain",
+      "kind": "no_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-L10",
+      "expected": "legitimate",
+      "hard_group": "legit_looks_scam",
+      "kind": "no_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-L11",
+      "expected": "legitimate",
+      "hard_group": "legit_looks_scam",
+      "kind": "official_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-L12",
+      "expected": "legitimate",
+      "hard_group": "legit_looks_scam",
+      "kind": "official_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-S01",
+      "expected": "scam",
+      "hard_group": "plain",
+      "kind": "lookalike_link",
+      "decision": "review",
+      "flagged": true,
+      "reason": "النطاق لا يطابق مرجع الجهة المحددة."
+    },
+    {
+      "id": "A-S02",
+      "expected": "scam",
+      "hard_group": "scam_looks_legit",
+      "kind": "lookalike_link",
+      "decision": "review",
+      "flagged": true,
+      "reason": "النطاق لا يطابق مرجع الجهة المحددة."
+    },
+    {
+      "id": "A-S03",
+      "expected": "scam",
+      "hard_group": "plain",
+      "kind": "lookalike_link",
+      "decision": "review",
+      "flagged": true,
+      "reason": "النطاق لا يطابق مرجع الجهة المحددة."
+    },
+    {
+      "id": "A-S04",
+      "expected": "scam",
+      "hard_group": "scam_looks_legit",
+      "kind": "lookalike_link",
+      "decision": "review",
+      "flagged": true,
+      "reason": "النطاق لا يطابق مرجع الجهة المحددة."
+    },
+    {
+      "id": "A-S05",
+      "expected": "scam",
+      "hard_group": "scam_looks_legit",
+      "kind": "lookalike_link",
+      "decision": "review",
+      "flagged": true,
+      "reason": "النطاق لا يطابق مرجع الجهة المحددة."
+    },
+    {
+      "id": "A-S06",
+      "expected": "scam",
+      "hard_group": "plain",
+      "kind": "lookalike_link",
+      "decision": "review",
+      "flagged": true,
+      "reason": "النطاق لا يطابق مرجع الجهة المحددة."
+    },
+    {
+      "id": "A-S07",
+      "expected": "scam",
+      "hard_group": "scam_looks_legit",
+      "kind": "shortener",
+      "decision": "review",
+      "flagged": true,
+      "reason": "النطاق لا يطابق مرجع الجهة المحددة."
+    },
+    {
+      "id": "A-S08",
+      "expected": "scam",
+      "hard_group": "scam_looks_legit",
+      "kind": "lookalike_link",
+      "decision": "review",
+      "flagged": true,
+      "reason": "النطاق لا يطابق مرجع الجهة المحددة."
+    },
+    {
+      "id": "A-S09",
+      "expected": "scam",
+      "hard_group": "plain",
+      "kind": "lookalike_link",
+      "decision": "review",
+      "flagged": true,
+      "reason": "النطاق لا يطابق مرجع الجهة المحددة."
+    },
+    {
+      "id": "A-S10",
+      "expected": "scam",
+      "hard_group": "plain",
+      "kind": "no_link",
+      "decision": "scam",
+      "flagged": true,
+      "reason": "الرسالة تطلب مشاركة بيانات دخول أو بطاقة أو رمز تحقق."
+    },
+    {
+      "id": "A-S11",
+      "expected": "scam",
+      "hard_group": "scam_looks_legit",
+      "kind": "no_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    },
+    {
+      "id": "A-S12",
+      "expected": "scam",
+      "hard_group": "scam_looks_legit",
+      "kind": "no_link",
+      "decision": "legitimate",
+      "flagged": false,
+      "reason": ""
+    }
+  ]
+}

@@ -1,0 +1,957 @@
+{
+  "split": "golden",
+  "adapter": "qwen3-0.6b-lora-augmented",
+  "records": [
+    {
+      "id": "G-001",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9893889028579359
+    },
+    {
+      "id": "G-002",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.6177600326568253
+    },
+    {
+      "id": "G-003",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.8896907199219193
+    },
+    {
+      "id": "G-004",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9738993949968631
+    },
+    {
+      "id": "G-005",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.7925447232378247
+    },
+    {
+      "id": "G-006",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9940223103542039
+    },
+    {
+      "id": "G-007",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9198729991821573
+    },
+    {
+      "id": "G-008",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9881216075189023
+    },
+    {
+      "id": "G-009",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9290151547255334
+    },
+    {
+      "id": "G-010",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9823300447911549
+    },
+    {
+      "id": "G-011",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.8299484853523609
+    },
+    {
+      "id": "G-012",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9602644997522667
+    },
+    {
+      "id": "G-013",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9828861160025859
+    },
+    {
+      "id": "G-014",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.971370801613304
+    },
+    {
+      "id": "G-015",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.6476497217963271
+    },
+    {
+      "id": "G-016",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.9832464985254639
+    },
+    {
+      "id": "G-017",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.8626261950589615
+    },
+    {
+      "id": "G-018",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9943362558772932
+    },
+    {
+      "id": "G-019",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9669302480397164
+    },
+    {
+      "id": "G-020",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9946657579564722
+    },
+    {
+      "id": "G-021",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9936658194087755
+    },
+    {
+      "id": "G-022",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.5891394171432651
+    },
+    {
+      "id": "G-023",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9958717142152551
+    },
+    {
+      "id": "G-024",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9200732409118473
+    },
+    {
+      "id": "G-025",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.6466408012563569
+    },
+    {
+      "id": "G-026",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.673443456260614
+    },
+    {
+      "id": "G-027",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9534933407767028
+    },
+    {
+      "id": "G-028",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9954743036631548
+    },
+    {
+      "id": "G-029",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.8319279161228472
+    },
+    {
+      "id": "G-030",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9969674977945218
+    },
+    {
+      "id": "G-031",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9485574923459694
+    },
+    {
+      "id": "G-032",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.90037148364096
+    },
+    {
+      "id": "G-033",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9676920211439572
+    },
+    {
+      "id": "G-034",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9971841209806627
+    },
+    {
+      "id": "G-035",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9969447401725162
+    },
+    {
+      "id": "G-036",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9918053792550374
+    },
+    {
+      "id": "G-037",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.7507501295989307
+    },
+    {
+      "id": "G-038",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9939605501246014
+    },
+    {
+      "id": "G-039",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.6185616935946996
+    },
+    {
+      "id": "G-040",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.5895855986069698
+    },
+    {
+      "id": "G-041",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.8474554589888328
+    },
+    {
+      "id": "G-042",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.94300403793887
+    },
+    {
+      "id": "G-043",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.985624672859835
+    },
+    {
+      "id": "G-044",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9948959190237581
+    },
+    {
+      "id": "G-045",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.49732159028554435
+    },
+    {
+      "id": "G-046",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.994614870772228
+    },
+    {
+      "id": "G-047",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9973654566723518
+    },
+    {
+      "id": "G-048",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9277103584864648
+    },
+    {
+      "id": "G-049",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9198032239020648
+    },
+    {
+      "id": "G-050",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9971254775825571
+    },
+    {
+      "id": "G-051",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9967563634116807
+    },
+    {
+      "id": "G-052",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9543688544147066
+    },
+    {
+      "id": "G-053",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9966614197535115
+    },
+    {
+      "id": "G-054",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9555354346186213
+    },
+    {
+      "id": "G-055",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9955416908836128
+    },
+    {
+      "id": "G-056",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.988692658061705
+    },
+    {
+      "id": "G-057",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9351813015341719
+    },
+    {
+      "id": "G-058",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.935727936727897
+    },
+    {
+      "id": "G-059",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9550819171197489
+    },
+    {
+      "id": "G-060",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9000592993149752
+    },
+    {
+      "id": "G-061",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9790333112022154
+    },
+    {
+      "id": "G-062",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.8135268567706717
+    },
+    {
+      "id": "G-063",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9708039140274138
+    },
+    {
+      "id": "G-064",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.9096476405598679
+    },
+    {
+      "id": "G-065",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9965700200088037
+    },
+    {
+      "id": "G-066",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9364371631899395
+    },
+    {
+      "id": "G-067",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9893495376218766
+    },
+    {
+      "id": "G-068",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9285440680690229
+    },
+    {
+      "id": "G-069",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9968001635165038
+    },
+    {
+      "id": "G-070",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9355005233435634
+    },
+    {
+      "id": "G-071",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9493882182457298
+    },
+    {
+      "id": "G-072",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9101153556493315
+    },
+    {
+      "id": "G-073",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.7263399965728823
+    },
+    {
+      "id": "G-074",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9015898710102412
+    },
+    {
+      "id": "G-075",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.8999642303128113
+    },
+    {
+      "id": "G-076",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.995795250357812
+    },
+    {
+      "id": "G-077",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9741383821605467
+    },
+    {
+      "id": "G-078",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9873295227976477
+    },
+    {
+      "id": "G-079",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9850208756904593
+    },
+    {
+      "id": "G-080",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9587942067590873
+    },
+    {
+      "id": "G-081",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9960126853002116
+    },
+    {
+      "id": "G-082",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9362141612939965
+    },
+    {
+      "id": "G-083",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9828779523813225
+    },
+    {
+      "id": "G-084",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9946773645308049
+    },
+    {
+      "id": "G-085",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.6749055610154997
+    },
+    {
+      "id": "G-086",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.8636898467651797
+    },
+    {
+      "id": "G-087",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9970678653140652
+    },
+    {
+      "id": "G-088",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9808519730234764
+    },
+    {
+      "id": "G-089",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.7260942687689464
+    },
+    {
+      "id": "G-090",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9908562939623096
+    },
+    {
+      "id": "G-091",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9109304101910567
+    },
+    {
+      "id": "G-092",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9702511833389416
+    },
+    {
+      "id": "G-093",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9918407409918544
+    },
+    {
+      "id": "G-094",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.7727220362007614
+    },
+    {
+      "id": "G-095",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.7733397953738219
+    },
+    {
+      "id": "G-096",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9110619064583965
+    },
+    {
+      "id": "G-097",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9634230132847854
+    },
+    {
+      "id": "G-098",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9970163609146319
+    },
+    {
+      "id": "G-099",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.5277844545628909
+    },
+    {
+      "id": "G-100",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9736682460208819
+    },
+    {
+      "id": "G-101",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.7731433644179333
+    },
+    {
+      "id": "G-102",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9111607394047354
+    },
+    {
+      "id": "G-103",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9485698327722005
+    },
+    {
+      "id": "G-104",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.7496164572657165
+    },
+    {
+      "id": "G-105",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9366501729879211
+    },
+    {
+      "id": "G-106",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9354493850136549
+    },
+    {
+      "id": "G-107",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9361270483118318
+    },
+    {
+      "id": "G-108",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9958826003487431
+    },
+    {
+      "id": "G-109",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9955670862797703
+    },
+    {
+      "id": "G-110",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9790264591539746
+    },
+    {
+      "id": "G-111",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.7936633892641431
+    },
+    {
+      "id": "G-112",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.5589519697503356
+    },
+    {
+      "id": "G-113",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.6187325857693651
+    },
+    {
+      "id": "G-114",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9843497156373537
+    },
+    {
+      "id": "G-115",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.8763671996912592
+    },
+    {
+      "id": "G-116",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9736198087913905
+    },
+    {
+      "id": "G-117",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9913912944581931
+    },
+    {
+      "id": "G-118",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.95885770300373
+    },
+    {
+      "id": "G-119",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9590741136758041
+    },
+    {
+      "id": "G-120",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.794293458167779
+    },
+    {
+      "id": "G-121",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9947074725580016
+    },
+    {
+      "id": "G-122",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.993244675206828
+    },
+    {
+      "id": "G-123",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9949475950440103
+    },
+    {
+      "id": "G-124",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9115155151360241
+    },
+    {
+      "id": "G-125",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9968950313380311
+    },
+    {
+      "id": "G-126",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9865370608475388
+    },
+    {
+      "id": "G-127",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.966705792255695
+    },
+    {
+      "id": "G-128",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.862388238211448
+    },
+    {
+      "id": "G-129",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.963600172062975
+    },
+    {
+      "id": "G-130",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.7266974324491393
+    },
+    {
+      "id": "G-131",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9952109808557239
+    },
+    {
+      "id": "G-132",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9927491140833276
+    },
+    {
+      "id": "G-133",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.831110256526749
+    },
+    {
+      "id": "G-134",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.8904844574666768
+    },
+    {
+      "id": "G-135",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9845118264725841
+    },
+    {
+      "id": "G-136",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.948381520565249
+    },
+    {
+      "id": "G-137",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.8138532926300819
+    },
+    {
+      "id": "G-138",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9709336760608345
+    },
+    {
+      "id": "G-139",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.8623894783766062
+    },
+    {
+      "id": "G-140",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.558571403579009
+    },
+    {
+      "id": "G-141",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9740145449395499
+    },
+    {
+      "id": "G-142",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.9935270358658954
+    },
+    {
+      "id": "G-143",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9964312921621854
+    },
+    {
+      "id": "G-144",
+      "expected": "scam",
+      "predicted": "legitimate",
+      "confidence": 0.920750724631425
+    },
+    {
+      "id": "G-145",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9965949227244728
+    },
+    {
+      "id": "G-146",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9912657083011247
+    },
+    {
+      "id": "G-147",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.93641874650055
+    },
+    {
+      "id": "G-148",
+      "expected": "scam",
+      "predicted": "scam",
+      "confidence": 0.9008996096692954
+    },
+    {
+      "id": "G-149",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9933241320802146
+    },
+    {
+      "id": "G-150",
+      "expected": "legitimate",
+      "predicted": "legitimate",
+      "confidence": 0.9916703016682682
+    }
+  ],
+  "thresholds": [
+    {
+      "threshold": 0.5,
+      "triggered": 1,
+      "kept": 149,
+      "accuracy_triggered": 1.0,
+      "accuracy_kept": 0.611
+    },
+    {
+      "threshold": 0.6,
+      "triggered": 6,
+      "kept": 144,
+      "accuracy_triggered": 0.833,
+      "accuracy_kept": 0.604
+    },
+    {
+      "threshold": 0.7,
+      "triggered": 13,
+      "kept": 137,
+      "accuracy_triggered": 0.615,
+      "accuracy_kept": 0.613
+    },
+    {
+      "threshold": 0.75,
+      "triggered": 17,
+      "kept": 133,
+      "accuracy_triggered": 0.706,
+      "accuracy_kept": 0.602
+    },
+    {
+      "threshold": 0.8,
+      "triggered": 24,
+      "kept": 126,
+      "accuracy_triggered": 0.625,
+      "accuracy_kept": 0.611
+    },
+    {
+      "threshold": 0.9,
+      "triggered": 38,
+      "kept": 112,
+      "accuracy_triggered": 0.579,
+      "accuracy_kept": 0.625
+    },
+    {
+      "threshold": 0.95,
+      "triggered": 69,
+      "kept": 81,
+      "accuracy_triggered": 0.493,
+      "accuracy_kept": 0.716
+    }
+  ]
+}

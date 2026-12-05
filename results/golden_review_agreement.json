@@ -1,0 +1,27 @@
+{
+  "messages": 50,
+  "agreement": 0.92,
+  "cohens_kappa": 0.84,
+  "confusion_rows_reference_cols_reviewer": {
+    "labels": [
+      "legitimate",
+      "scam"
+    ],
+    "matrix": [
+      [
+        25,
+        0
+      ],
+      [
+        4,
+        21
+      ]
+    ]
+  },
+  "disagreements": [
+    "G-136",
+    "G-082",
+    "G-027",
+    "G-052"
+  ]
+}

@@ -10,13 +10,17 @@ from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from scripts.train_lora import decode_payload, prompt_ids
-from scripts.verify_saudi_sms import cautious_triage
+from scripts.agent import DEFAULT_THRESHOLD, agent_triage, label_confidence
 
 ROOT = Path(__file__).resolve().parent
+# Link checks open network connections, so they are off unless explicitly enabled.
+AGENT_NETWORK = os.environ.get("SAUDI_SMS_AGENT_NETWORK") == "1"
+CONFIDENCE_THRESHOLD = float(os.environ.get("SAUDI_SMS_CONFIDENCE", DEFAULT_THRESHOLD))
 DEFAULT_BASE = ROOT.parent / "qwen3" / "hf-0.6b"
 DEFAULT_ADAPTER = ROOT / "artifacts" / "qwen3-0.6b-lora-augmented"
 REFERENCES = json.loads((ROOT / "config/saudi_sms_references.json").read_text(encoding="utf-8"))
 LABELS = {"scam": "احتيال محتمل", "legitimate": "تبدو سليمة", "invalid": "غير حاسم", "review": "يحتاج تحقق"}
+AGENT_WHY = {"invalid_output": "مخرج النموذج غير صالح", "low_confidence": "ثقة النموذج منخفضة"}
 
 st.set_page_config(page_title="فرز الرسائل السعودية", page_icon="✉️")
 st.html("""
@@ -54,12 +58,20 @@ def classify(text, reference, sender):
             input_ids=ids, attention_mask=torch.ones_like(ids), do_sample=False,
             max_new_tokens=160, use_cache=True, pad_token_id=tokenizer.pad_token_id,
             temperature=None, top_p=None, top_k=None,
+            return_dict_in_generate=True, output_scores=True,
         )
-    raw = tokenizer.decode(generated[0, ids.shape[1]:], skip_special_tokens=True).strip()
+    sequence = generated.sequences[0, ids.shape[1]:]
+    probabilities = [torch.softmax(step[0].float(), dim=-1)[token].item()
+                     for step, token in zip(generated.scores, sequence)]
+    pieces = [tokenizer.decode([token]) for token in sequence]
+    confidence = label_confidence(pieces, probabilities)
+    raw = tokenizer.decode(sequence, skip_special_tokens=True).strip()
     payload = decode_payload(raw)
+    options = dict(reference=reference, sender=sender, confidence=confidence,
+                   threshold=CONFIDENCE_THRESHOLD, network=AGENT_NETWORK)
     if payload is None:
-        return cautious_triage(text, "invalid", "تعذّر استخراج تصنيف صالح من النموذج.", reference=reference, sender=sender)
-    return cautious_triage(text, payload["label"], payload["reason"], reference=reference, sender=sender)
+        return agent_triage(text, "invalid", "تعذّر استخراج تصنيف صالح من النموذج.", **options)
+    return agent_triage(text, payload["label"], payload["reason"], **options)
 
 
 
@@ -103,3 +115,8 @@ if submitted:
                 for item in result["evidence"]:
                     if item["reason"] != result["reason"]:
                         st.text(item["reason"])
+            agent = result.get("agent", {})
+            if agent.get("triggered"):
+                st.caption("إجراء الوكيل: تحقق إضافي لأن " + AGENT_WHY[agent["why"]])
+                for action in agent["actions"]:
+                    st.text(action["note"])
