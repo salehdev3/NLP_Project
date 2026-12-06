@@ -45,8 +45,9 @@ In the full system, 3 further scam messages were sent to "needs verification". T
 
 Other checks:
 
+- **Real-message check.** `data/real/real_messages.csv` has 45 real messages (22 scam, 23 legitimate) collected from the phones of team members and families and anonymised with `scripts/anonymize_sms.py`. They were not used for training or tuning. `python -m scripts.evaluate_real_check` gives: TF-IDF 37/45, LoRA 30/45, full system 11/45 (23/45 with text only, no organisation or sender). The full system flags 21 of 22 scams but also 17 of 23 legitimate messages, mainly because the sender and domain lists are small.
 - **Sender and domain test set.** `data/agent_test/agent_test.csv` has 24 messages (12 legitimate, 12 scam) with an organisation, sender ID and link. `python -m scripts.evaluate_agent_set` scores the text, sender and domain checks with the model held at a neutral label: 10 of 12 scams flagged, 0 of 12 legitimate messages flagged (`results/agent_set_results.json`). The two misses have no link and spoof an approved sender ID. When no organisation is selected, legitimate messages with official links are also flagged, because the domain cannot be compared.
-- **Second reviewer.** A second team member labelled 50 of the 150 golden messages blind (`data/golden/review_sheet.csv`, instructions in `data/golden/REVIEW_INSTRUCTIONS.md`). Agreement with the reference labels is 46/50 (0.92) and Cohen's kappa is 0.84 (`python -m scripts.cohens_kappa data/golden/review_sheet.csv`). The other 100 messages have a single reviewer.
+- **Second reviewer.** A second team member labelled all 150 golden messages without seeing the reference labels (`data/golden/review_sheet.csv` and `review_sheet_rest.csv`, instructions in `data/golden/REVIEW_INSTRUCTIONS.md`). Agreement with the reference labels is 146/150 (0.973) and Cohen's kappa is 0.947 (`python -m scripts.cohens_kappa data/golden/review_sheet.csv data/golden/review_sheet_rest.csv`). On the first 50 messages, which have one message per pair, kappa is 0.84. The training and validation labels have one reviewer.
 - **App checks.** `python -m scripts.check_app` records the results of 14 inputs, including garbled text, links and injected instructions. 13 of the 14 are as expected. The one failure is a harmless message that contains an injected JSON answer; the model copied it and the app returned "scam" (`results/app_checks.json`).
 
 ## Files and documentation
@@ -54,6 +55,7 @@ Other checks:
 - [LoRA adapter and model card on Hugging Face](https://huggingface.co/NLPSMS/qwen3-0.6b-saudi-sms-lora)
 - [Golden test and its documentation](data/golden/README.md)
 - [Development and training data](data/development/README.md)
+- [Real messages: collection and anonymisation](data/real/README.md)
 - [Dataset card with sources and licences](data/DATASET_CARD.md)
 - [Comparison of the models and the full system](results/golden_report.md)
 - [App policy results](results/golden_app_policy.json)

@@ -1,23 +1,30 @@
-"""Create the blind second-reviewer sheet: 50 golden messages, one per pair, 25 of each label.
+"""Create blind second-reviewer sheets (the reference labels are never in a sheet).
 
-    python -m scripts.make_review_sheet
+    python -m scripts.make_review_sheet                  # 50 golden messages (first sheet, unchanged)
+    python -m scripts.make_review_sheet --set golden-rest  # the other 100 golden messages
+    python -m scripts.make_review_sheet --set dev          # the 85 training + 12 validation messages
 
-Writes data/golden/review_sheet.csv (id, text, reviewer_label). The reference labels are not in the
-sheet. The reviewer must not be the person who wrote or approved the golden test.
+Each sheet has the columns id, text, reviewer_label. The reviewer must not be the person who wrote
+or approved the labels.
 """
+import argparse
 import csv
 import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GOLD = ROOT / "data/golden/golden_test.csv"
-SHEET = ROOT / "data/golden/review_sheet.csv"
+TRAIN = ROOT / "data/development/train_augmented.csv"
+VALIDATION = ROOT / "data/development/validation.csv"
 PER_SECTOR = {"bank": 17, "delivery": 17, "government": 16}
 
 
-def main(seed=27):
-    with GOLD.open(encoding="utf-8-sig", newline="") as file:
-        rows = list(csv.DictReader(file))
+def read(path):
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        return list(csv.DictReader(file))
+
+
+def golden_50(rows, seed=27):
     rng = random.Random(seed)
     by_pair = {}
     for row in rows:
@@ -33,14 +40,36 @@ def main(seed=27):
         wanted = "scam" if index % 2 else "legitimate"
         selected.append(next(row for row in pair if row["label"] == wanted))
     rng.shuffle(selected)
-    with SHEET.open("w", encoding="utf-8-sig", newline="") as file:
+    return selected
+
+
+def write(path, rows):
+    with path.open("w", encoding="utf-8-sig", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["id", "text", "reviewer_label"])
-        for row in selected:
+        for row in rows:
             writer.writerow([row["id"], row["text"], ""])
-    labels = [row["label"] for row in selected]
-    print(f"{len(selected)} messages: {labels.count('scam')} scam, {labels.count('legitimate')} legitimate")
+    labels = [row["label"] for row in rows]
+    print(f"{path.name}: {len(rows)} messages ({labels.count('scam')} scam, {labels.count('legitimate')} legitimate)")
+
+
+def main(which="golden50", seed=27):
+    gold = read(GOLD)
+    first = golden_50(gold, seed)
+    if which == "golden50":
+        write(ROOT / "data/golden/review_sheet.csv", first)
+    elif which == "golden-rest":
+        used = {row["id"] for row in first}
+        rest = [row for row in gold if row["id"] not in used]
+        random.Random(seed + 1).shuffle(rest)
+        write(ROOT / "data/golden/review_sheet_rest.csv", rest)
+    else:
+        dev = read(TRAIN) + read(VALIDATION)
+        random.Random(seed + 2).shuffle(dev)
+        write(ROOT / "data/development/review_sheet_dev.csv", dev)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--set", dest="which", choices=("golden50", "golden-rest", "dev"), default="golden50")
+    main(parser.parse_args().which)

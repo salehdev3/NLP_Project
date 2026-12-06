@@ -1,7 +1,11 @@
 {
-  "messages": 50,
-  "agreement": 0.92,
-  "cohens_kappa": 0.84,
+  "sheets": [
+    "review_sheet.csv",
+    "review_sheet_rest.csv"
+  ],
+  "messages": 150,
+  "agreement": 0.973,
+  "cohens_kappa": 0.947,
   "confusion_rows_reference_cols_reviewer": {
     "labels": [
       "legitimate",
@@ -9,12 +13,12 @@
     ],
     "matrix": [
       [
-        25,
+        75,
         0
       ],
       [
         4,
-        21
+        71
       ]
     ]
   },

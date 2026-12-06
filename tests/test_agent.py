@@ -89,6 +89,7 @@ class Redirects(unittest.TestCase):
             self.assertEqual(found["chain"][-1], url.replace("/go", "/done"))
         finally:
             server.shutdown()
+            server.server_close()
 
 
 class Agent(unittest.TestCase):
